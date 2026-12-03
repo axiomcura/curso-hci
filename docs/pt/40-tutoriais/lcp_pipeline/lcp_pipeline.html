@@ -3703,6 +3703,7 @@ Mantenha núcleos/células que tocam a borda da imagem
 <li>Limpe as imagens que estavam carregadas no pipeline e adicione as do experimento atual.</li>
 <li>Rode <strong>Update</strong> no módulo <code>Metadata</code> e confirme que <code>Plate</code>, <code>Well</code>, <code>Site</code> e <code>Channel</code> foram extraídos corretamente.</li>
 <li>Rode <strong>Start Test Mode</strong> e revise os módulos um a um.</li>
+<li>No módulo <code>RunCellpose</code>, selecione <strong>Python</strong> na opção <strong>Run Cellpose in Docker…</strong>. Se houver um modelo treinado para a sua linhagem celular, selecione o arquivo em <code>workspace/segmentation/cellpose/model/</code>. Para experimentos com Huh7, use o modelo Huh7 disponibilizado pelo laboratório.</li>
 <li>Rode o pipeline completo (<code>assaydev.cppipe</code>, ainda só 1 site/poço).</li>
 <li>Avalie a pasta de saída — se a segmentação estiver <em>good enough</em>, mova as imagens de QC para <code>workspace/assaydev/$EXP/outlines_qc/</code>.</li>
 </ol>

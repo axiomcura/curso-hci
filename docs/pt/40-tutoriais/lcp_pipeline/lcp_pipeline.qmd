@@ -462,8 +462,9 @@ Rodando:
 1. Limpe as imagens que estavam carregadas no pipeline e adicione as do experimento atual.
 2. Rode **Update** no módulo `Metadata` e confirme que `Plate`, `Well`, `Site` e `Channel` foram extraídos corretamente.
 3. Rode **Start Test Mode** e revise os módulos um a um.
-4. Rode o pipeline completo (`assaydev.cppipe`, ainda só 1 site/poço).
-5. Avalie a pasta de saída — se a segmentação estiver *good enough*, mova as imagens de QC para `workspace/assaydev/$EXP/outlines_qc/`.
+4. No módulo `RunCellpose`, selecione **Python** na opção **Run Cellpose in Docker...**. Se houver um modelo treinado para a sua linhagem celular, selecione o arquivo em `workspace/segmentation/cellpose/model/`. Para experimentos com Huh7, use o modelo Huh7 disponibilizado pelo laboratório.
+5. Rode o pipeline completo (`assaydev.cppipe`, ainda só 1 site/poço).
+6. Avalie a pasta de saída — se a segmentação estiver *good enough*, mova as imagens de QC para `workspace/assaydev/$EXP/outlines_qc/`.
 
 ::: {.callout-important}
 ## Checklist de AssayDev
