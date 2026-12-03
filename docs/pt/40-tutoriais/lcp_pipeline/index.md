@@ -14,7 +14,7 @@ O tutorial mostra como:
 - preparar metadados (platemap, Load Data Generator, Layout Generator, `barcode_platemap.csv`);
 - configurar o AssayDev com os módulos internos e `FlagImage`, usando `LoadData` apenas no pipeline de Analysis;
 - rodar o AssayDev (QC de segmentação) e a Analysis (extração de features);
-- instalar o ambiente Pixi e rodar os notebooks marimo (NB01 → NB07);
+- instalar o ambiente Pixi e rodar os notebooks marimo (00 → 01 → 04 → 02 → 03 → 05 → 06 → 07);
 - interpretar as métricas de qualidade (PR, PM, mAP) e a decisão Go/No-Go.
 
 ## Acessar o tutorial

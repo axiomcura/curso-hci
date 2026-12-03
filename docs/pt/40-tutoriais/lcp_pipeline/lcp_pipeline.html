@@ -3096,7 +3096,7 @@ vertical-align: -.125em;
   <li><a href="#analysis-extração-de-features-em-toda-a-placa" id="toc-analysis-extração-de-features-em-toda-a-placa" class="nav-link" data-scroll-target="#analysis-extração-de-features-em-toda-a-placa"><span class="header-section-number">7</span> Analysis — extração de features em toda a placa</a></li>
   <li><a href="#do-cellprofiler-ao-pipeline-de-análise" id="toc-do-cellprofiler-ao-pipeline-de-análise" class="nav-link" data-scroll-target="#do-cellprofiler-ao-pipeline-de-análise"><span class="header-section-number">8</span> Do CellProfiler ao pipeline de análise</a></li>
   <li><a href="#ambiente-pixi-e-notebooks-marimo" id="toc-ambiente-pixi-e-notebooks-marimo" class="nav-link" data-scroll-target="#ambiente-pixi-e-notebooks-marimo"><span class="header-section-number">9</span> Ambiente Pixi e notebooks marimo</a></li>
-  <li><a href="#percorrendo-o-pipeline-nb01-nb07" id="toc-percorrendo-o-pipeline-nb01-nb07" class="nav-link" data-scroll-target="#percorrendo-o-pipeline-nb01-nb07"><span class="header-section-number">10</span> Percorrendo o pipeline: NB01 → NB07</a></li>
+  <li><a href="#percorrendo-o-pipeline-nb01-nb07" id="toc-percorrendo-o-pipeline-nb01-nb07" class="nav-link" data-scroll-target="#percorrendo-o-pipeline-nb01-nb07"><span class="header-section-number">10</span> Ordem de execução dos notebooks</a></li>
   <li><a href="#métricas-de-qualidade-e-a-decisão-gono-go" id="toc-métricas-de-qualidade-e-a-decisão-gono-go" class="nav-link" data-scroll-target="#métricas-de-qualidade-e-a-decisão-gono-go"><span class="header-section-number">11</span> Métricas de qualidade e a decisão Go/No-Go</a></li>
   <li><a href="#checklist-final" id="toc-checklist-final" class="nav-link" data-scroll-target="#checklist-final"><span class="header-section-number">12</span> Checklist final</a></li>
   <li><a href="#para-saber-mais" id="toc-para-saber-mais" class="nav-link" data-scroll-target="#para-saber-mais"><span class="header-section-number">13</span> Para saber mais</a></li>
@@ -3164,7 +3164,7 @@ Antes de começar
     -&gt; AssayDev (QC de segmentação)
     -&gt; Analysis (extração de features)
     -&gt; backend/ (CSV / SQLite)
-    -&gt; NB01 -&gt; NB07 (pipeline marimo)
+    -&gt; 00 -&gt; 01 -&gt; 04 -&gt; 02 -&gt; 03 -&gt; 05 -&gt; 06 -&gt; 07 (pipeline marimo)
     -&gt; Go / No-Go</code></pre>
 <table class="table">
 <colgroup>
@@ -3549,29 +3549,41 @@ O Layout Generator é sensível a inconsistências
 </section>
 <section id="barcode_platemap.csv" class="level3" data-number="4.3">
 <h3 data-number="4.3" class="anchored" data-anchor-id="barcode_platemap.csv"><span class="header-section-number">4.3</span> 3. <code>barcode_platemap.csv</code></h3>
-<p>Esse arquivo é feito <strong>manualmente</strong> e liga cada placa física (imageada em um dia específico) ao seu platemap:</p>
+<p>Preencha uma linha por ID de placa gerado pela conversão para Parquet. Quando cada replicata produz uma única saída do CellProfiler, preencha uma linha por replicata.</p>
+<ul>
+<li><code>Assay_Plate_Barcode</code> deve corresponder ao ID gravado pelo conversor.</li>
+<li><code>Plate_Map_Name</code> é o nome do arquivo de layout em <code>platemap/</code>. A extensão <code>.txt</code> funciona quando o conteúdo está em formato CSV, separado por vírgulas e com as colunas esperadas.</li>
+</ul>
 <table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Assay_Plate_Barcode</th>
-<th>Plate_Map_Name</th>
+<th>Saída em <code>workspace/backend/$EXP/</code></th>
+<th>ID em <code>Assay_Plate_Barcode</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>220505_095645_Plate_1</code></td>
-<td><code>layout_day1.txt</code></td>
+<td>Pasta <code>R1/</code> com <code>Image.csv</code>, <code>Cells.csv</code>, <code>Cytoplasm.csv</code> e <code>Nuclei.csv</code></td>
+<td><code>R1</code></td>
 </tr>
 <tr class="even">
-<td><code>220614_143057_Plate_1</code></td>
-<td><code>layout_day2.txt</code></td>
+<td>Banco <code>R1.sqlite</code> na raiz do experimento</td>
+<td><code>R1</code></td>
+</tr>
+<tr class="odd">
+<td>Banco <code>R1/Plate_1.sqlite</code> em uma subpasta</td>
+<td><code>R1_Plate_1</code></td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><code>Assay_Plate_Barcode</code> = nome da pasta de imagens daquela réplica.</li>
-<li><code>Plate_Map_Name</code> = nome do arquivo de layout gerado no passo anterior.</li>
-</ul>
+<p>Para os CSVs em <code>R1/</code>, use:</p>
+<pre class="csv"><code>Assay_Plate_Barcode,Plate_Map_Name
+R1,layout_R1.txt</code></pre>
+<p>Se a mesma replicata for exportada como <code>R1/Plate_1.sqlite</code>, substitua <code>R1</code> por <code>R1_Plate_1</code> na linha existente e mantenha <code>layout_R1.txt</code> na segunda coluna.</p>
 <p>Salve como <code>workspace/metadata/$EXP/barcode_platemap.csv</code> (o template já deixou um exemplo em <code>workspace/metadata/templates/</code>, adapte-o em vez de criar do zero).</p>
 <p>Ao final desta etapa você deve ter, dentro de <code>workspace/metadata/$EXP/</code>:</p>
 <pre class="text"><code>workspace/metadata/2025_06_28_Huh7_NPPS_24h/
@@ -3584,8 +3596,8 @@ O Layout Generator é sensível a inconsistências
 <section id="configurando-a-entrada-no-cellprofiler" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="configurando-a-entrada-no-cellprofiler"><span class="header-section-number">5</span> Configurando a entrada no CellProfiler</h2>
 <p>Abra o CellProfiler no ambiente com os plugins (Cellpose incluído) — veja <a href="https://labnanocell.github.io/curso-hci/40-tutoriais/install_cellprofiler/">Instalar CellProfiler &amp; Cellpose</a> se ainda não configurou.</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate cp_cellpose</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cellprofiler</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate cp_cellpose</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cellprofiler</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3777,23 +3789,17 @@ Rastreando o fluxo de um objeto
 </section>
 <section id="do-cellprofiler-ao-pipeline-de-análise" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="do-cellprofiler-ao-pipeline-de-análise"><span class="header-section-number">8</span> Do CellProfiler ao pipeline de análise</h2>
-<p>A partir de agora, tudo acontece em Python — os notebooks lêem diretamente esse banco/CSV de <code>workspace/backend/$EXP/</code>.</p>
-<p>Internamente, o CellProfiler produz um arquivo por compartimento (<code>Cells.csv</code>, <code>Cytoplasm.csv</code>, <code>Nuclei.csv</code> — ou tabelas equivalentes dentro do <code>.sqlite</code>). O <code>01_samples_retrieval.py</code> (primeiro notebook do pipeline) faz automaticamente o que antes era manual:</p>
-<ul>
-<li>prefixar cada <em>feature</em> com o compartimento de origem (<code>Cells_AreaShape_Area</code>, <code>Nuclei_AreaShape_Area</code>, …), para não confundir <em>features</em> com o mesmo nome vindas de objetos diferentes;</li>
-<li>juntar os três compartimentos em uma única tabela por célula;</li>
-<li>consolidar todas as placas/réplicas do experimento em um único arquivo: <code>single_cell_profiles.parquet</code>.</li>
-</ul>
-<p>Você não precisa escrever esse código — é exatamente o papel do NB01. A partir daqui o tutorial passa a rodar dentro do ambiente Pixi.</p>
+<p>Comece pelo notebook <code>00_convert_to_parquet.py</code>. O CytoTable junta as tabelas de imagem, células, citoplasma e núcleos e grava um Parquet por execução do CellProfiler, com uma linha por célula, em <code>workspace/analysis/$EXP/outputs/parquet/</code>.</p>
+<p>O conversor procura bancos SQLite em <code>workspace/backend/$EXP/</code> e nas subpastas. Se não encontrar nenhum, procura pastas com os CSVs do CellProfiler. O ID da placa vem do caminho relativo à pasta do experimento, com os componentes unidos por <code>_</code> e sem a extensão do banco. Depois da conversão, os notebooks usam o <code>barcode_platemap.csv</code> para associar o ID ao layout e anotar os poços.</p>
 </section>
 <section id="ambiente-pixi-e-notebooks-marimo" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="ambiente-pixi-e-notebooks-marimo"><span class="header-section-number">9</span> Ambiente Pixi e notebooks marimo</h2>
 <p>Os notebooks de análise <strong>não são Jupyter</strong> — são notebooks <a href="https://marimo.io/">marimo</a>: arquivos <code>.py</code> puros (<code>app = marimo.App()</code>), reativos, sem estado de célula escondido.</p>
 <p>Editar um notebook (abre o editor reativo no navegador):</p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run marimo edit workspace/analysis/<span class="va">$EXP</span>/analysis/01_samples_retrieval.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run marimo edit workspace/analysis/<span class="va">$EXP</span>/analysis/00_convert_to_parquet.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Os widgets no topo de cada notebook (seletor de experimento, limiares, checkboxes) são elementos <code>mo.ui</code> — mudar um deles re-executa automaticamente todas as células que dependem dele.</p>
 <p>Rodar um notebook sem interface (determinístico, cada <code>mo.ui</code> cai no seu valor padrão — é o que se usa para “só rodar o pipeline inteiro” ou em CI):</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/01_samples_retrieval.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/00_convert_to_parquet.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3809,61 +3815,69 @@ Um detalhe de nomenclatura do marimo
 </div>
 </section>
 <section id="percorrendo-o-pipeline-nb01-nb07" class="level2" data-number="10">
-<h2 data-number="10" class="anchored" data-anchor-id="percorrendo-o-pipeline-nb01-nb07"><span class="header-section-number">10</span> Percorrendo o pipeline: NB01 → NB07</h2>
-<p><strong><code>01_samples_retrieval.py</code></strong></p>
-<ul>
-<li>Entrada: CSV/SQLite do CellProfiler</li>
-<li>Saída: <code>single_cell_profiles.parquet</code></li>
-<li>O que faz: lê e consolida os perfis, checagens estruturais (SC-01→SC-05)</li>
-</ul>
-<p><strong><code>02_aggregate_normalize_featureselect.py</code></strong></p>
-<ul>
-<li>Entrada: <code>single_cell_profiles.parquet</code></li>
-<li>Saída: <code>per_well_features_selected.parquet</code></li>
-<li>O que faz: anota com o platemap, agrega para o nível de poço, normaliza (<code>mad_robustize</code>), seleciona <em>features</em> (SC-06→SC-10)</li>
-</ul>
-<p><strong><code>03_phenotypic_profiling.py</code></strong></p>
-<ul>
-<li>Entrada: <code>per_well_features_selected.parquet</code></li>
-<li>Saída: figuras/modelos de PCA, UMAP, LDA</li>
-<li>O que faz: PCA, UMAP, LDA com CV leave-one-plate-out, Cohen’s d, KMeans, comparação sem correção vs. Harmony (SC-11→SC-13)</li>
-</ul>
-<p><strong><code>04_phenotypic_fingerprints.py</code></strong></p>
-<ul>
-<li>Entrada: <code>per_well_features_selected.parquet</code></li>
-<li>Saída: <em>fingerprints</em> por taxonomia de feature</li>
-<li>O que faz: taxonomia de features, Cohen’s d por condição, <em>heatmaps</em>/radares — eixo de dose é opcional</li>
-</ul>
-<p><strong><code>05_quality_metrics.py</code></strong></p>
-<ul>
-<li>Entrada: <code>per_well_features_selected.parquet</code></li>
-<li>Saída: métricas de qualidade + decisão</li>
-<li>O que faz: Percent Replicating, mAP, avaliação de <em>batch</em>, dose-resposta, decisão <strong>Go/No-Go</strong> (SC-18→SC-22)</li>
-</ul>
-<p><strong><code>06_single_cell_analysis.py</code></strong></p>
-<ul>
-<li>Entrada: <code>single_cell_ready.parquet</code> (cache do NB02)</li>
-<li>Saída: SHAP, relatório de classificação, figuras</li>
-<li>O que faz: PCA/UMAP no nível de célula única, HDBSCAN+KMeans, LightGBM+SHAP, distância de Mahalanobis (SC-14→SC-17)</li>
-</ul>
-<p><strong><code>07_recovery_axis_analysis.py</code></strong> (opcional)</p>
-<ul>
-<li>Entrada: <code>per_well_features_selected.parquet</code></li>
-<li>Saída: eixo de recuperação</li>
-<li>O que faz: eixo geométrico entre dois estados de referência — só se aplica a desenhos experimentais com essa estrutura; pula automaticamente se não configurado</li>
-</ul>
-<p>Rode-os em ordem, sempre revisando os widgets no topo antes de seguir para o próximo:</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/01_samples_retrieval.py</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/02_aggregate_normalize_featureselect.py</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/03_phenotypic_profiling.py</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/04_phenotypic_fingerprints.py</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/05_quality_metrics.py</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/06_single_cell_analysis.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<h2 data-number="10" class="anchored" data-anchor-id="percorrendo-o-pipeline-nb01-nb07"><span class="header-section-number">10</span> Ordem de execução dos notebooks</h2>
+<p>Execute o notebook 04 antes do 02. A agregação depende dos perfis consolidados pelo 04.</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Notebook</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>00_convert_to_parquet.py</code></td>
+<td>Converte a saída do CellProfiler em Parquet por execução.</td>
+</tr>
+<tr class="even">
+<td><code>01_data_qc.py</code></td>
+<td>Avalia a qualidade das imagens por sítio e da segmentação por célula. Registra os resultados de QC.</td>
+</tr>
+<tr class="odd">
+<td><code>04_samples_retrieval.py</code></td>
+<td>Consolida os Parquets, aplica o QC e gera <code>single_cell_profiles_qc.parquet</code>.</td>
+</tr>
+<tr class="even">
+<td><code>02_aggregate_normalize_featureselect.py</code></td>
+<td>Anota os poços com o layout, agrega e normaliza os perfis, seleciona features e grava <code>per_well_features_selected.parquet</code> e <code>single_cell_ready.parquet</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>03_quality_metrics.py</code></td>
+<td>Lê os perfis por poço, calcula as métricas de qualidade e gera a decisão Go/No-Go.</td>
+</tr>
+<tr class="even">
+<td><code>05_phenotypic_profiling.py</code></td>
+<td>Lê os perfis por poço para análises como PCA, UMAP e LDA.</td>
+</tr>
+<tr class="odd">
+<td><code>06_phenotypic_fingerprints.py</code></td>
+<td>Lê os perfis por poço para gerar fingerprints fenotípicos por classe de feature.</td>
+</tr>
+<tr class="even">
+<td><code>07_single_cell_analysis.py</code></td>
+<td>Usa <code>single_cell_ready.parquet</code> para a análise de célula única e consulta o relatório de Go/No-Go.</td>
+</tr>
+</tbody>
+</table>
+<p>Revise os widgets e as saídas de cada notebook antes de seguir.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="va">notebooks</span><span class="op">=</span><span class="st">&quot;workspace/analysis/</span><span class="va">$EXP</span><span class="st">/analysis&quot;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/00_convert_to_parquet.py&quot;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/01_data_qc.py&quot;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/04_samples_retrieval.py&quot;</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/02_aggregate_normalize_featureselect.py&quot;</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/03_quality_metrics.py&quot;</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/05_phenotypic_profiling.py&quot;</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/06_phenotypic_fingerprints.py&quot;</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/07_single_cell_analysis.py&quot;</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Todos os notebooks importam de um único pacote Python compartilhado, <code>hca_pipeline</code> (<code>workspace/hca_pipeline/</code>) — é ele quem sabe ler <code>experiment_config.json</code>, aplicar a normalização, calcular as métricas de qualidade, etc. Você não precisa editar esse pacote para rodar o pipeline em um experimento novo; ele é escrito para ser agnóstico ao experimento.</p>
 </section>
 <section id="métricas-de-qualidade-e-a-decisão-gono-go" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="métricas-de-qualidade-e-a-decisão-gono-go"><span class="header-section-number">11</span> Métricas de qualidade e a decisão Go/No-Go</h2>
-<p>O <strong>NB05 é o portão de qualidade</strong> do pipeline. Ele resume três métricas clássicas de <em>image-based profiling</em>:</p>
+<p>O <strong>NB03 é o portão de qualidade</strong> do pipeline. Ele resume três métricas clássicas de <em>image-based profiling</em>:</p>
 <table class="table">
 <colgroup>
 <col style="width: 20%">
@@ -3954,7 +3968,7 @@ Um detalhe de nomenclatura do marimo
 </tr>
 </tbody>
 </table>
-<p><code>NB06</code> lê o relatório de Go/No-Go do NB05 e avisa se o experimento recebeu <strong>No-Go</strong> — vale revisar esse aviso antes de interpretar qualquer resultado de célula única.</p>
+<p><code>NB07</code> lê o relatório de Go/No-Go do NB03 e avisa se o experimento recebeu <strong>No-Go</strong> — vale revisar esse aviso antes de interpretar qualquer resultado de célula única.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3965,7 +3979,7 @@ Se o resultado for No-Go
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Um No-Go não significa necessariamente um experimento perdido: normalmente aponta para algo específico — controles mal separados, efeito de placa dominando o sinal, ou concentração/tempo fora da faixa detectável. Volte ao relatório do NB05 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.</p>
+<p>Um No-Go não significa necessariamente um experimento perdido: normalmente aponta para algo específico — controles mal separados, efeito de placa dominando o sinal, ou concentração/tempo fora da faixa detectável. Volte ao relatório do NB03 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.</p>
 </div>
 </div>
 </section>
@@ -3977,14 +3991,14 @@ Se o resultado for No-Go
 <li><label><input type="checkbox">Metadados prontos: <code>barcode_platemap.csv</code> + <code>platemap/</code> preenchidos</label></li>
 <li><label><input type="checkbox">AssayDev revisado e QC salvo em <code>workspace/assaydev/$EXP/outlines_qc/</code></label></li>
 <li><label><input type="checkbox">Analysis rodado, dados em <code>workspace/backend/$EXP/</code></label></li>
-<li><label><input type="checkbox">NB01→NB06 rodados em ordem, revisando os widgets de cada um</label></li>
-<li><label><input type="checkbox">Relatório de Go/No-Go do NB05 lido e entendido</label></li>
+<li><label><input type="checkbox">Notebooks executados na ordem acima, revisando os widgets de cada um</label></li>
+<li><label><input type="checkbox">Relatório de Go/No-Go do NB03 lido e entendido</label></li>
 </ul>
 </section>
 <section id="para-saber-mais" class="level2" data-number="13">
 <h2 data-number="13" class="anchored" data-anchor-id="para-saber-mais"><span class="header-section-number">13</span> Para saber mais</h2>
 <ul>
-<li>Já tem um <code>per_well_features_selected.parquet</code> pronto (de outro pipeline) e quer pular direto para o NB03? Veja o tutorial de bônus <em>Iniciando a análise a partir de per_well_features_selected.parquet</em>.</li>
+<li>Já tem um <code>per_well_features_selected.parquet</code> pronto (de outro pipeline) e quer pular direto para a etapa de métricas (NB03)? Veja o tutorial de bônus <em>Iniciando a análise a partir de per_well_features_selected.parquet</em>.</li>
 <li>Curiosidade sobre extensões futuras do framework de mAP (diagnóstico de efeito de placa, de <em>batch</em>, de dose) e sobre modos de falha do SHAP em dados de imagem: são notas de pesquisa em desenvolvimento no laboratório, fora do escopo deste tutorial introdutório.</li>
 <li>Referências centrais: Caicedo et al. (2020), <em>Nature Methods</em>, doi:10.1038/s41592-020-0851-3; Kalinin et al. (2025), <em>Nature Communications</em>, doi:10.1038/s41467-025-60306-2; Cimini et al. (2023), <em>Nature Protocols</em>, doi:10.1038/s41596-023-00840-9.</li>
 </ul>

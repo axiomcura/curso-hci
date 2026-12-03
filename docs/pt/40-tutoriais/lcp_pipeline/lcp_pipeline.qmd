@@ -51,7 +51,7 @@ Aquisição (Cytation 5)
     -> AssayDev (QC de segmentação)
     -> Analysis (extração de features)
     -> backend/ (CSV / SQLite)
-    -> NB01 -> NB07 (pipeline marimo)
+    -> 00 -> 01 -> 04 -> 02 -> 03 -> 05 -> 06 -> 07 (pipeline marimo)
     -> Go / No-Go
 ```
 
@@ -374,15 +374,25 @@ Se o experimento foi feito em vários dias independentes, repita para cada dia.
 
 ### 3. `barcode_platemap.csv`
 
-Esse arquivo é feito **manualmente** e liga cada placa física (imageada em um dia específico) ao seu platemap:
+Preencha uma linha por ID de placa gerado pela conversão para Parquet. Quando cada replicata produz uma única saída do CellProfiler, preencha uma linha por replicata.
 
-| Assay_Plate_Barcode | Plate_Map_Name |
+- `Assay_Plate_Barcode` deve corresponder ao ID gravado pelo conversor.
+- `Plate_Map_Name` é o nome do arquivo de layout em `platemap/`. A extensão `.txt` funciona quando o conteúdo está em formato CSV, separado por vírgulas e com as colunas esperadas.
+
+| Saída em `workspace/backend/$EXP/` | ID em `Assay_Plate_Barcode` |
 |---|---|
-| `220505_095645_Plate_1` | `layout_day1.txt` |
-| `220614_143057_Plate_1` | `layout_day2.txt` |
+| Pasta `R1/` com `Image.csv`, `Cells.csv`, `Cytoplasm.csv` e `Nuclei.csv` | `R1` |
+| Banco `R1.sqlite` na raiz do experimento | `R1` |
+| Banco `R1/Plate_1.sqlite` em uma subpasta | `R1_Plate_1` |
 
-- `Assay_Plate_Barcode` = nome da pasta de imagens daquela réplica.
-- `Plate_Map_Name` = nome do arquivo de layout gerado no passo anterior.
+Para os CSVs em `R1/`, use:
+
+```csv
+Assay_Plate_Barcode,Plate_Map_Name
+R1,layout_R1.txt
+```
+
+Se a mesma replicata for exportada como `R1/Plate_1.sqlite`, substitua `R1` por `R1_Plate_1` na linha existente e mantenha `layout_R1.txt` na segunda coluna.
 
 Salve como `workspace/metadata/$EXP/barcode_platemap.csv` (o template já deixou um exemplo em `workspace/metadata/templates/`, adapte-o em vez de criar do zero).
 
@@ -504,15 +514,9 @@ Ao terminar de rodar, você deve ter em `workspace/backend/$EXP/` um banco `.sql
 
 ## Do CellProfiler ao pipeline de análise
 
-A partir de agora, tudo acontece em Python — os notebooks lêem diretamente esse banco/CSV de `workspace/backend/$EXP/`.
+Comece pelo notebook `00_convert_to_parquet.py`. O CytoTable junta as tabelas de imagem, células, citoplasma e núcleos e grava um Parquet por execução do CellProfiler, com uma linha por célula, em `workspace/analysis/$EXP/outputs/parquet/`.
 
-Internamente, o CellProfiler produz um arquivo por compartimento (`Cells.csv`, `Cytoplasm.csv`, `Nuclei.csv` — ou tabelas equivalentes dentro do `.sqlite`). O `01_samples_retrieval.py` (primeiro notebook do pipeline) faz automaticamente o que antes era manual:
-
-- prefixar cada *feature* com o compartimento de origem (`Cells_AreaShape_Area`, `Nuclei_AreaShape_Area`, ...), para não confundir *features* com o mesmo nome vindas de objetos diferentes;
-- juntar os três compartimentos em uma única tabela por célula;
-- consolidar todas as placas/réplicas do experimento em um único arquivo: `single_cell_profiles.parquet`.
-
-Você não precisa escrever esse código — é exatamente o papel do NB01. A partir daqui o tutorial passa a rodar dentro do ambiente Pixi.
+O conversor procura bancos SQLite em `workspace/backend/$EXP/` e nas subpastas. Se não encontrar nenhum, procura pastas com os CSVs do CellProfiler. O ID da placa vem do caminho relativo à pasta do experimento, com os componentes unidos por `_` e sem a extensão do banco. Depois da conversão, os notebooks usam o `barcode_platemap.csv` para associar o ID ao layout e anotar os poços.
 
 ## Ambiente Pixi e notebooks marimo
 
@@ -521,7 +525,7 @@ Os notebooks de análise **não são Jupyter** — são notebooks [marimo](https
 Editar um notebook (abre o editor reativo no navegador):
 
 ```bash
-pixi run marimo edit workspace/analysis/$EXP/analysis/01_samples_retrieval.py
+pixi run marimo edit workspace/analysis/$EXP/analysis/00_convert_to_parquet.py
 ```
 
 Os widgets no topo de cada notebook (seletor de experimento, limiares, checkboxes) são elementos `mo.ui` — mudar um deles re-executa automaticamente todas as células que dependem dele.
@@ -529,7 +533,7 @@ Os widgets no topo de cada notebook (seletor de experimento, limiares, checkboxe
 Rodar um notebook sem interface (determinístico, cada `mo.ui` cai no seu valor padrão — é o que se usa para "só rodar o pipeline inteiro" ou em CI):
 
 ```bash
-pixi run python3 workspace/analysis/$EXP/analysis/01_samples_retrieval.py
+pixi run python3 workspace/analysis/$EXP/analysis/00_convert_to_parquet.py
 ```
 
 ::: {.callout-note}
@@ -538,66 +542,40 @@ pixi run python3 workspace/analysis/$EXP/analysis/01_samples_retrieval.py
 Uma variável cujo nome comece com `_` é privada à célula onde foi criada. Se você editar um notebook e precisar que uma variável seja lida por outra célula, o nome **não pode** começar com `_` — senão `marimo check --fix` a remove silenciosamente das exportações da célula.
 :::
 
-## Percorrendo o pipeline: NB01 → NB07
+## Ordem de execução dos notebooks {#percorrendo-o-pipeline-nb01-nb07}
 
-**`01_samples_retrieval.py`**
+Execute o notebook 04 antes do 02. A agregação depende dos perfis consolidados pelo 04.
 
-- Entrada: CSV/SQLite do CellProfiler
-- Saída: `single_cell_profiles.parquet`
-- O que faz: lê e consolida os perfis, checagens estruturais (SC-01→SC-05)
+| Notebook | O que faz |
+|---|---|
+| `00_convert_to_parquet.py` | Converte a saída do CellProfiler em Parquet por execução. |
+| `01_data_qc.py` | Avalia a qualidade das imagens por sítio e da segmentação por célula. Registra os resultados de QC. |
+| `04_samples_retrieval.py` | Consolida os Parquets, aplica o QC e gera `single_cell_profiles_qc.parquet`. |
+| `02_aggregate_normalize_featureselect.py` | Anota os poços com o layout, agrega e normaliza os perfis, seleciona features e grava `per_well_features_selected.parquet` e `single_cell_ready.parquet`. |
+| `03_quality_metrics.py` | Lê os perfis por poço, calcula as métricas de qualidade e gera a decisão Go/No-Go. |
+| `05_phenotypic_profiling.py` | Lê os perfis por poço para análises como PCA, UMAP e LDA. |
+| `06_phenotypic_fingerprints.py` | Lê os perfis por poço para gerar fingerprints fenotípicos por classe de feature. |
+| `07_single_cell_analysis.py` | Usa `single_cell_ready.parquet` para a análise de célula única e consulta o relatório de Go/No-Go. |
 
-**`02_aggregate_normalize_featureselect.py`**
-
-- Entrada: `single_cell_profiles.parquet`
-- Saída: `per_well_features_selected.parquet`
-- O que faz: anota com o platemap, agrega para o nível de poço, normaliza (`mad_robustize`), seleciona *features* (SC-06→SC-10)
-
-**`03_phenotypic_profiling.py`**
-
-- Entrada: `per_well_features_selected.parquet`
-- Saída: figuras/modelos de PCA, UMAP, LDA
-- O que faz: PCA, UMAP, LDA com CV leave-one-plate-out, Cohen's d, KMeans, comparação sem correção vs. Harmony (SC-11→SC-13)
-
-**`04_phenotypic_fingerprints.py`**
-
-- Entrada: `per_well_features_selected.parquet`
-- Saída: *fingerprints* por taxonomia de feature
-- O que faz: taxonomia de features, Cohen's d por condição, *heatmaps*/radares — eixo de dose é opcional
-
-**`05_quality_metrics.py`**
-
-- Entrada: `per_well_features_selected.parquet`
-- Saída: métricas de qualidade + decisão
-- O que faz: Percent Replicating, mAP, avaliação de *batch*, dose-resposta, decisão **Go/No-Go** (SC-18→SC-22)
-
-**`06_single_cell_analysis.py`**
-
-- Entrada: `single_cell_ready.parquet` (cache do NB02)
-- Saída: SHAP, relatório de classificação, figuras
-- O que faz: PCA/UMAP no nível de célula única, HDBSCAN+KMeans, LightGBM+SHAP, distância de Mahalanobis (SC-14→SC-17)
-
-**`07_recovery_axis_analysis.py`** (opcional)
-
-- Entrada: `per_well_features_selected.parquet`
-- Saída: eixo de recuperação
-- O que faz: eixo geométrico entre dois estados de referência — só se aplica a desenhos experimentais com essa estrutura; pula automaticamente se não configurado
-
-Rode-os em ordem, sempre revisando os widgets no topo antes de seguir para o próximo:
+Revise os widgets e as saídas de cada notebook antes de seguir.
 
 ```bash
-pixi run python3 workspace/analysis/$EXP/analysis/01_samples_retrieval.py
-pixi run python3 workspace/analysis/$EXP/analysis/02_aggregate_normalize_featureselect.py
-pixi run python3 workspace/analysis/$EXP/analysis/03_phenotypic_profiling.py
-pixi run python3 workspace/analysis/$EXP/analysis/04_phenotypic_fingerprints.py
-pixi run python3 workspace/analysis/$EXP/analysis/05_quality_metrics.py
-pixi run python3 workspace/analysis/$EXP/analysis/06_single_cell_analysis.py
+notebooks="workspace/analysis/$EXP/analysis"
+pixi run python3 "$notebooks/00_convert_to_parquet.py"
+pixi run python3 "$notebooks/01_data_qc.py"
+pixi run python3 "$notebooks/04_samples_retrieval.py"
+pixi run python3 "$notebooks/02_aggregate_normalize_featureselect.py"
+pixi run python3 "$notebooks/03_quality_metrics.py"
+pixi run python3 "$notebooks/05_phenotypic_profiling.py"
+pixi run python3 "$notebooks/06_phenotypic_fingerprints.py"
+pixi run python3 "$notebooks/07_single_cell_analysis.py"
 ```
 
 Todos os notebooks importam de um único pacote Python compartilhado, `hca_pipeline` (`workspace/hca_pipeline/`) — é ele quem sabe ler `experiment_config.json`, aplicar a normalização, calcular as métricas de qualidade, etc. Você não precisa editar esse pacote para rodar o pipeline em um experimento novo; ele é escrito para ser agnóstico ao experimento.
 
 ## Métricas de qualidade e a decisão Go/No-Go
 
-O **NB05 é o portão de qualidade** do pipeline. Ele resume três métricas clássicas de *image-based profiling*:
+O **NB03 é o portão de qualidade** do pipeline. Ele resume três métricas clássicas de *image-based profiling*:
 
 | Métrica | Pergunta que responde | Faixa | Bom sinal | Referência |
 |---|---|---|---|---|
@@ -615,12 +593,12 @@ E aplica os critérios de decisão:
 | Dose-resposta | SC-21 | Não | dose-resposta monotônica para tratamentos multi-dose (pulado se não houver eixo de dose) |
 | Detectabilidade do fenótipo | SC-22 | Sim | mAP do poscon > 0.5, todos os tratamentos mostram fenótipo |
 
-`NB06` lê o relatório de Go/No-Go do NB05 e avisa se o experimento recebeu **No-Go** — vale revisar esse aviso antes de interpretar qualquer resultado de célula única.
+`NB07` lê o relatório de Go/No-Go do NB03 e avisa se o experimento recebeu **No-Go** — vale revisar esse aviso antes de interpretar qualquer resultado de célula única.
 
 ::: {.callout-important}
 ## Se o resultado for No-Go
 
-Um No-Go não significa necessariamente um experimento perdido: normalmente aponta para algo específico — controles mal separados, efeito de placa dominando o sinal, ou concentração/tempo fora da faixa detectável. Volte ao relatório do NB05 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.
+Um No-Go não significa necessariamente um experimento perdido: normalmente aponta para algo específico — controles mal separados, efeito de placa dominando o sinal, ou concentração/tempo fora da faixa detectável. Volte ao relatório do NB03 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.
 :::
 
 ## Checklist final
@@ -630,11 +608,11 @@ Um No-Go não significa necessariamente um experimento perdido: normalmente apon
 - [ ] Metadados prontos: `barcode_platemap.csv` + `platemap/` preenchidos
 - [ ] AssayDev revisado e QC salvo em `workspace/assaydev/$EXP/outlines_qc/`
 - [ ] Analysis rodado, dados em `workspace/backend/$EXP/`
-- [ ] NB01→NB06 rodados em ordem, revisando os widgets de cada um
-- [ ] Relatório de Go/No-Go do NB05 lido e entendido
+- [ ] Notebooks executados na ordem acima, revisando os widgets de cada um
+- [ ] Relatório de Go/No-Go do NB03 lido e entendido
 
 ## Para saber mais
 
-- Já tem um `per_well_features_selected.parquet` pronto (de outro pipeline) e quer pular direto para o NB03? Veja o tutorial de bônus *Iniciando a análise a partir de per_well_features_selected.parquet*.
+- Já tem um `per_well_features_selected.parquet` pronto (de outro pipeline) e quer pular direto para a etapa de métricas (NB03)? Veja o tutorial de bônus *Iniciando a análise a partir de per_well_features_selected.parquet*.
 - Curiosidade sobre extensões futuras do framework de mAP (diagnóstico de efeito de placa, de *batch*, de dose) e sobre modos de falha do SHAP em dados de imagem: são notas de pesquisa em desenvolvimento no laboratório, fora do escopo deste tutorial introdutório.
 - Referências centrais: Caicedo et al. (2020), *Nature Methods*, doi:10.1038/s41592-020-0851-3; Kalinin et al. (2025), *Nature Communications*, doi:10.1038/s41467-025-60306-2; Cimini et al. (2023), *Nature Protocols*, doi:10.1038/s41596-023-00840-9.

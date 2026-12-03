@@ -51,7 +51,7 @@ Acquisition (Cytation 5)
     -> AssayDev (segmentation QC)
     -> Analysis (feature extraction)
     -> backend/ (CSV / SQLite)
-    -> NB01 -> NB07 (marimo pipeline)
+    -> 00 -> 01 -> 04 -> 02 -> 03 -> 05 -> 06 -> 07 (marimo pipeline)
     -> Go / No-Go
 ```
 
@@ -374,15 +374,25 @@ If the experiment spans several independent days, repeat once per day.
 
 ### 3. `barcode_platemap.csv`
 
-This file is created **manually** and links each physical plate (imaged on a specific day) to its platemap:
+Enter one row per plate ID generated during Parquet conversion. When each replicate produces one CellProfiler output, enter one row per replicate.
 
-| Assay_Plate_Barcode | Plate_Map_Name |
+- `Assay_Plate_Barcode` must match the plate ID written by the converter.
+- `Plate_Map_Name` is the name of the layout file under `platemap/`. A `.txt` extension works when the contents are comma-separated CSV with the expected columns.
+
+| Output under `workspace/backend/$EXP/` | ID in `Assay_Plate_Barcode` |
 |---|---|
-| `220505_095645_Plate_1` | `layout_day1.txt` |
-| `220614_143057_Plate_1` | `layout_day2.txt` |
+| Folder `R1/` containing `Image.csv`, `Cells.csv`, `Cytoplasm.csv`, and `Nuclei.csv` | `R1` |
+| Database `R1.sqlite` at the experiment root | `R1` |
+| Database `R1/Plate_1.sqlite` in a subfolder | `R1_Plate_1` |
 
-- `Assay_Plate_Barcode` = the name of the image folder for that replicate.
-- `Plate_Map_Name` = the name of the layout file generated in the previous step.
+For CSVs in `R1/`, enter:
+
+```csv
+Assay_Plate_Barcode,Plate_Map_Name
+R1,layout_R1.txt
+```
+
+If the same replicate is exported as `R1/Plate_1.sqlite`, replace `R1` with `R1_Plate_1` in the existing row and keep `layout_R1.txt` in the second column.
 
 Save it as `workspace/metadata/$EXP/barcode_platemap.csv` (the template already includes an example under `workspace/metadata/templates/` — adapt it instead of starting from scratch).
 
@@ -503,15 +513,9 @@ Once it finishes running, you should have, in `workspace/backend/$EXP/`, a `.sql
 
 ## From CellProfiler to the analysis pipeline
 
-From here on, everything happens in Python — the notebooks read directly from that database/CSV in `workspace/backend/$EXP/`.
+Start with `00_convert_to_parquet.py`. CytoTable joins the image, cell, cytoplasm, and nucleus tables and writes one Parquet file per CellProfiler run, with one row per cell, to `workspace/analysis/$EXP/outputs/parquet/`.
 
-Internally, CellProfiler produces one file per compartment (`Cells.csv`, `Cytoplasm.csv`, `Nuclei.csv` — or equivalent tables inside the `.sqlite`). `01_samples_retrieval.py` (the pipeline's first notebook) automatically does what used to be manual:
-
-- prefixing each feature with its compartment of origin (`Cells_AreaShape_Area`, `Nuclei_AreaShape_Area`, ...), so features with the same name coming from different objects don't get confused;
-- joining the three compartments into a single per-cell table;
-- consolidating every plate/replicate of the experiment into one file: `single_cell_profiles.parquet`.
-
-You don't need to write this code — that's exactly NB01's job. From here, the tutorial moves inside the Pixi environment.
+The converter searches for SQLite databases in `workspace/backend/$EXP/` and its subfolders. If it finds none, it looks for folders with CellProfiler CSVs. The plate ID comes from the path relative to the experiment folder, with path components joined by `_` and the database extension removed. After conversion, the notebooks use `barcode_platemap.csv` to map the ID to its layout and annotate wells.
 
 ## Pixi environment and marimo notebooks
 
@@ -520,7 +524,7 @@ The analysis notebooks are **not Jupyter** — they're [marimo](https://marimo.i
 Edit a notebook (opens the reactive editor in your browser):
 
 ```bash
-pixi run marimo edit workspace/analysis/$EXP/analysis/01_samples_retrieval.py
+pixi run marimo edit workspace/analysis/$EXP/analysis/00_convert_to_parquet.py
 ```
 
 The widgets at the top of each notebook (experiment picker, thresholds, checkboxes) are `mo.ui` elements — changing one automatically re-runs every cell that depends on it.
@@ -528,7 +532,7 @@ The widgets at the top of each notebook (experiment picker, thresholds, checkbox
 Run a notebook headlessly (deterministic, every `mo.ui` falls back to its default value — this is what you'd use for "just run the whole pipeline" or in CI):
 
 ```bash
-pixi run python3 workspace/analysis/$EXP/analysis/01_samples_retrieval.py
+pixi run python3 workspace/analysis/$EXP/analysis/00_convert_to_parquet.py
 ```
 
 ::: {.callout-note}
@@ -537,66 +541,40 @@ pixi run python3 workspace/analysis/$EXP/analysis/01_samples_retrieval.py
 A variable name starting with `_` is private to the cell where it was created. If you edit a notebook and need a variable to be read by a different cell, the name **must not** start with `_` — otherwise `marimo check --fix` silently drops it from that cell's exports.
 :::
 
-## Walking through the pipeline: NB01 → NB07
+## Notebook execution order {#walking-through-the-pipeline-nb01-nb07}
 
-**`01_samples_retrieval.py`**
+Run notebook 04 before 02. Aggregation uses the consolidated profiles from notebook 04.
 
-- Input: CellProfiler CSV/SQLite
-- Output: `single_cell_profiles.parquet`
-- What it does: reads and consolidates profiles, structural sanity checks (SC-01→SC-05)
+| Notebook | What it does |
+|---|---|
+| `00_convert_to_parquet.py` | Converts CellProfiler output to one Parquet file per run. |
+| `01_data_qc.py` | Evaluates image quality by site and segmentation quality by cell. Records QC results. |
+| `04_samples_retrieval.py` | Consolidates the Parquet files, applies QC, and writes `single_cell_profiles_qc.parquet`. |
+| `02_aggregate_normalize_featureselect.py` | Annotates wells with the layout, aggregates and normalizes profiles, selects features, and writes `per_well_features_selected.parquet` and `single_cell_ready.parquet`. |
+| `03_quality_metrics.py` | Reads per-well profiles, computes quality metrics, and produces the Go/No-Go decision. |
+| `05_phenotypic_profiling.py` | Reads per-well profiles for analyses such as PCA, UMAP, and LDA. |
+| `06_phenotypic_fingerprints.py` | Reads per-well profiles to generate phenotypic fingerprints by feature class. |
+| `07_single_cell_analysis.py` | Uses `single_cell_ready.parquet` for single-cell analysis and checks the Go/No-Go report. |
 
-**`02_aggregate_normalize_featureselect.py`**
-
-- Input: `single_cell_profiles.parquet`
-- Output: `per_well_features_selected.parquet`
-- What it does: annotates with the platemap, aggregates to well level, normalizes (`mad_robustize`), selects features (SC-06→SC-10)
-
-**`03_phenotypic_profiling.py`**
-
-- Input: `per_well_features_selected.parquet`
-- Output: PCA/UMAP/LDA figures and models
-- What it does: PCA, UMAP, LDA with leave-one-plate-out CV, Cohen's d, KMeans, uncorrected-vs-Harmony comparison (SC-11→SC-13)
-
-**`04_phenotypic_fingerprints.py`**
-
-- Input: `per_well_features_selected.parquet`
-- Output: fingerprints by feature taxonomy
-- What it does: feature taxonomy, per-condition Cohen's d, heatmaps/radar plots — dose axis optional
-
-**`05_quality_metrics.py`**
-
-- Input: `per_well_features_selected.parquet`
-- Output: quality metrics + decision
-- What it does: Percent Replicating, mAP, batch assessment, dose-response, **Go/No-Go** decision (SC-18→SC-22)
-
-**`06_single_cell_analysis.py`**
-
-- Input: `single_cell_ready.parquet` (NB02 cache)
-- Output: SHAP, classification report, figures
-- What it does: single-cell PCA/UMAP, HDBSCAN+KMeans, LightGBM+SHAP, Mahalanobis distance (SC-14→SC-17)
-
-**`07_recovery_axis_analysis.py`** (optional)
-
-- Input: `per_well_features_selected.parquet`
-- Output: recovery axis
-- What it does: geometric axis between two reference states — only applies to experimental designs with that structure; skips itself automatically if not configured
-
-Run them in order, reviewing the widgets at the top of each before moving to the next:
+Review each notebook's widgets and outputs before moving on.
 
 ```bash
-pixi run python3 workspace/analysis/$EXP/analysis/01_samples_retrieval.py
-pixi run python3 workspace/analysis/$EXP/analysis/02_aggregate_normalize_featureselect.py
-pixi run python3 workspace/analysis/$EXP/analysis/03_phenotypic_profiling.py
-pixi run python3 workspace/analysis/$EXP/analysis/04_phenotypic_fingerprints.py
-pixi run python3 workspace/analysis/$EXP/analysis/05_quality_metrics.py
-pixi run python3 workspace/analysis/$EXP/analysis/06_single_cell_analysis.py
+notebooks="workspace/analysis/$EXP/analysis"
+pixi run python3 "$notebooks/00_convert_to_parquet.py"
+pixi run python3 "$notebooks/01_data_qc.py"
+pixi run python3 "$notebooks/04_samples_retrieval.py"
+pixi run python3 "$notebooks/02_aggregate_normalize_featureselect.py"
+pixi run python3 "$notebooks/03_quality_metrics.py"
+pixi run python3 "$notebooks/05_phenotypic_profiling.py"
+pixi run python3 "$notebooks/06_phenotypic_fingerprints.py"
+pixi run python3 "$notebooks/07_single_cell_analysis.py"
 ```
 
 Every notebook imports from one shared Python package, `hca_pipeline` (`workspace/hca_pipeline/`) — it's what knows how to read `experiment_config.json`, apply normalization, compute quality metrics, and so on. You don't need to edit that package to run the pipeline on a new experiment; it's written to be dataset-agnostic.
 
 ## Quality metrics and the Go/No-Go decision
 
-**NB05 is the pipeline's quality gate.** It summarizes three classic image-based profiling metrics:
+**NB03 is the pipeline's quality gate.** It summarizes three classic image-based profiling metrics:
 
 | Metric | Question it answers | Range | Good signal | Reference |
 |---|---|---|---|---|
@@ -614,12 +592,12 @@ And applies the decision criteria:
 | Dose-response | SC-21 | No | monotonic dose-response for multi-dose treatments (skipped if no dose axis) |
 | Phenotype detectability | SC-22 | Yes | poscon mAP > 0.5, all treatments show a phenotype |
 
-`NB06` reads NB05's Go/No-Go report and warns if the experiment received a **No-Go** — worth reviewing that warning before interpreting any single-cell result.
+`NB07` reads NB03's Go/No-Go report and warns if the experiment received a **No-Go** — worth reviewing that warning before interpreting any single-cell result.
 
 ::: {.callout-important}
 ## If the result is No-Go
 
-A No-Go doesn't necessarily mean a lost experiment: it usually points at something specific — poorly separated controls, a plate effect dominating the signal, or a concentration/timepoint outside the detectable range. Go back to NB05's report before deciding whether the experiment needs repeating or the analysis just needs adjusting.
+A No-Go doesn't necessarily mean a lost experiment: it usually points at something specific — poorly separated controls, a plate effect dominating the signal, or a concentration/timepoint outside the detectable range. Go back to NB03's report before deciding whether the experiment needs repeating or the analysis just needs adjusting.
 :::
 
 ## Final checklist
@@ -629,11 +607,11 @@ A No-Go doesn't necessarily mean a lost experiment: it usually points at somethi
 - [ ] Metadata ready: `barcode_platemap.csv` + `platemap/` filled in
 - [ ] AssayDev reviewed and QC saved to `workspace/assaydev/$EXP/outlines_qc/`
 - [ ] Analysis run, data in `workspace/backend/$EXP/`
-- [ ] NB01→NB06 run in order, reviewing each notebook's widgets
-- [ ] NB05's Go/No-Go report read and understood
+- [ ] Notebooks run in the order above, reviewing each notebook's widgets
+- [ ] NB03's Go/No-Go report read and understood
 
 ## Where to go from here
 
-- Already have a `per_well_features_selected.parquet` ready (from another pipeline) and want to jump straight to NB03? See the bonus tutorial *Starting the analysis from per_well_features_selected.parquet*.
+- Already have a `per_well_features_selected.parquet` ready (from another pipeline) and want to jump straight to quality metrics (NB03)? See the bonus tutorial *Starting the analysis from per_well_features_selected.parquet*.
 - Curious about future extensions of the mAP framework (plate-effect diagnostics, batch diagnostics, dose diagnostics) and about SHAP failure modes on imaging data: these are research notes still in development in the lab, outside the scope of this introductory tutorial.
 - Core references: Caicedo et al. (2020), *Nature Methods*, doi:10.1038/s41592-020-0851-3; Kalinin et al. (2025), *Nature Communications*, doi:10.1038/s41467-025-60306-2; Cimini et al. (2023), *Nature Protocols*, doi:10.1038/s41596-023-00840-9.
