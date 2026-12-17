@@ -1,0 +1,45 @@
+/* Nano-Cell theme for the standalone Quarto tutorials. mkdocs_hooks.py links it into each one after the build. */
+body { font-family: var(--nc-font-body); font-variant-numeric: lining-nums; color: var(--nc-near-black); line-height: 1.7; }
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 { font-family: var(--nc-font-heading); font-weight: 400; line-height: 1.25; }
+main h1:not(.title) { font-size: 1.7rem; color: var(--nc-burgundy); margin-top: 2.5rem; }
+h2, .h2 { font-size: 1.45rem; color: var(--nc-burgundy); border-bottom: 2px solid rgb(219 97 43 / .25); padding-bottom: .4rem; }
+h3, .h3 { font-size: 1.15rem; }
+.header-section-number { color: inherit; }
+#title-block-header { border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem; color: #fff; background: linear-gradient(90deg, rgb(60 5 12 / .4), transparent), var(--nc-gradient-footer); }
+#title-block-header :is(h1, p, div, a) { color: #fff; }
+#title-block-header h1.title { font-size: 2.1rem; text-shadow: 0 2px 12px rgb(0 0 0 / .3); }
+main a:not(.btn) { color: var(--nc-burgundy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--nc-amber-orange); text-underline-offset: 3px; }
+main a:not(.btn):hover { color: var(--nc-burnt-orange); }
+li::marker { color: var(--nc-burnt-orange); }
+main img { border-radius: .9rem; }
+
+#TOC, nav[role="doc-toc"] { font-family: var(--nc-font-body); }
+.sidebar nav[role="doc-toc"] ul > li > a { color: var(--nc-near-black); border-left: 2px solid rgb(0 0 0 / .08); }
+.sidebar nav[role="doc-toc"] ul > li > a:is(.active, :hover) { color: var(--nc-burgundy) !important; border-left-color: var(--nc-burnt-orange) !important; }
+.sidebar nav[role="doc-toc"] ul > li > a.active { font-weight: 700; }
+
+:not(pre) > code:not(.sourceCode) { color: var(--nc-near-black); background: var(--nc-off-white); border: 1px solid rgb(0 0 0 / .07); border-radius: .35rem; padding: .05rem .3rem; }
+main pre, main div.sourceCode { background: var(--nc-near-black); color: var(--nc-off-white); border: 0; border-radius: .9rem; }
+main pre { padding: 1rem 1.2rem; }
+/* !important: each page embeds its own code colors, made for a light background. */
+main pre code { color: var(--nc-off-white) !important; background: none !important; border: 0; padding: 0; }
+main pre code span { color: inherit !important; }
+main pre code span:is(.kw, .cf, .im, .bu, .ex, .fu) { color: #ff9a6e !important; }
+main pre code span:is(.st, .va, .ss, .vs, .ch) { color: #f6c177 !important; }
+main pre code span:is(.co, .do, .an) { color: #a5adb5 !important; }
+main .code-copy-button > .bi { filter: brightness(0) invert(.8); }
+
+main blockquote { color: inherit; border-left: 4px solid var(--nc-amber-orange); background: rgb(235 139 35 / .09); border-radius: 0 .8rem .8rem 0; }
+
+/* Phones: long names wrap, wide tables scroll inside their own box. */
+main :not(pre) > code { overflow-wrap: anywhere; white-space: normal; }
+@media (max-width: 767px) { main .table { display: block; overflow-x: auto; } }
+
+main .table { border: 1px solid rgb(0 0 0 / .08); border-radius: .9rem; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+main .table > thead th { background: var(--nc-off-white); border-color: rgb(0 0 0 / .08); }
+main .table > tbody > tr:hover > * { background: rgb(235 139 35 / .08); }
+
+div.callout.callout { --nc-callout: var(--nc-amber-orange); border: 0; border-left: 4px solid var(--nc-callout); background: color-mix(in srgb, var(--nc-callout) 9%, transparent); border-radius: 0 .8rem .8rem 0; }
+div.callout:is(.callout-warning, .callout-important, .callout-caution) { --nc-callout: var(--nc-brick-red); }
+div.callout.callout > .callout-header { background: none; color: var(--nc-burgundy); font-family: var(--nc-font-body); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--nc-amber-orange); outline-offset: 2px; }

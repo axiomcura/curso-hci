@@ -26,7 +26,8 @@ Current structure:
 - `docs/assets/` — images and static assets
 - `lcp_pipeline/` — copy of `docs/` from [cookiecutter-lcp](https://github.com/labnanocell/cookiecutter-lcp); edit it there, then copy it here
 - `mkdocs.yml` — MkDocs site configuration
-- `mkdocs_hooks.py` — publishes `lcp_pipeline/` in the LCP tutorial pages
+- `mkdocs_hooks.py` — publishes `lcp_pipeline/` in the LCP tutorial pages and adds the course theme to the standalone tutorials
+- `docs/stylesheets/` — course theme: `extra.css` for the course pages, `tutorial.css` for the standalone tutorials
 - `requirements.txt` — Python dependencies
 
 ## Audience

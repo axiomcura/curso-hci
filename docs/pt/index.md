@@ -1,4 +1,4 @@
-# Curso de High-Content Imaging e High-Content Analysis
+# Curso de High-Content Imaging e High-Content Analysis { .home }
 
 Este projeto reúne uma trilha integrada de formação em **High-Content Imaging** e **High-Content Analysis** (HCI/HCA), conectando pergunta científica, desenho experimental, cultura celular, microscopia, análise de imagens e interpretação de dados.
 

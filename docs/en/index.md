@@ -1,4 +1,4 @@
-# High-Content Imaging and High-Content Analysis Course
+# High-Content Imaging and High-Content Analysis Course { .home }
 
 This project provides an integrated learning pathway in **High-Content Imaging** and **High-Content Analysis** (HCI/HCA), connecting scientific questions, experimental design, cell culture, microscopy, image analysis, and data interpretation.
 
