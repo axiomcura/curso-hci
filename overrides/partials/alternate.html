@@ -1,0 +1,7 @@
+{#- PT / EN switch, styled like the one in lcp_pipeline/. Replaces the theme's dropdown. -#}
+<nav class="md-header__option nc-langs" aria-label="{{ lang.t('select.language') }}">
+  {%- for alt in config.extra.alternate %}
+  <a href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}" title="{{ alt.name }}" class="nc-lang"
+     {%- if alt.lang == (i18n_page_locale or config.theme.language) %} aria-current="true"{% endif %}>{{ alt.lang[:2] | upper }}</a>
+  {%- endfor %}
+</nav>

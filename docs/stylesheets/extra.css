@@ -16,11 +16,40 @@ body { font-variant-numeric: lining-nums; }
 .md-grid { max-width: 70rem; }
 :focus-visible { outline: 3px solid var(--nc-amber-orange); outline-offset: 2px; }
 
-/* Header */
-.md-header, .md-header--shadow { background: rgb(248 249 250 / .92); backdrop-filter: blur(8px); color: var(--nc-near-black); border-bottom: 1px solid var(--nc-line); box-shadow: none; }
-.md-header__button.md-logo img { height: 2.1rem; width: auto; }
-.md-header__title { font-family: var(--nc-font-heading); font-size: .85rem; color: var(--nc-burgundy); }
-.md-header__topic { font-weight: 400; }
+/* Header: same as lcp_pipeline/index.html (px, because this theme scales rem on wide screens). */
+:root { --nc-header: 64px; }
+.md-header, .md-header--shadow { background: rgb(248 249 250 / .9); backdrop-filter: blur(8px); color: var(--nc-near-black); border-bottom: 1px solid rgb(0 0 0 / .05); box-shadow: none; }
+.md-header__inner { max-width: none; height: calc(var(--nc-header) - 1px); padding: 0 32px; }
+.md-header__button.md-logo { display: inline-block; margin: 0; padding: 0; }
+.md-header__button.md-logo img { height: 40px; width: auto; }
+[dir] .md-header__title { margin: 0 0 0 8px; height: auto; flex-grow: 1; line-height: inherit; }
+.md-header__ellipsis { display: flex; align-items: center; }
+/* The title stays the site name; the theme would swap in the page title on scroll. */
+.md-header__topic { position: static; font-family: var(--nc-font-heading); font-size: 18px; font-weight: 400; line-height: 1.25; color: var(--nc-burgundy); border-left: 1px solid rgb(0 0 0 / .15); padding-left: 12px; }
+.md-header__topic + .md-header__topic { display: none; }
+.md-header__title--active .md-header__topic { opacity: 1; transform: none; pointer-events: auto; z-index: 0; }
+.md-sidebar { top: var(--nc-header); }
+.md-typeset :is(h1, h2, h3, h4, h5, h6, [id]) { scroll-margin-top: calc(var(--nc-header) + 16px); }
+/* Same breakpoints as the docs site (Tailwind sm 640px, md 768px, lg 1024px). */
+[dir] .md-header__button[for="__drawer"] { order: -1; margin: 0 8px 0 0; padding: 5px; }
+@media (max-width: 1023.98px) { .md-header__inner { padding: 0 16px; } }
+@media (max-width: 767.98px) { .md-header__topic { display: none; } }
+@media (max-width: 639.98px) {
+  .md-header__inner { padding: 0 12px; }
+  .md-header__button.md-logo img { height: 28px; }
+  .nc-langs { margin-left: 8px; }
+}
+
+/* Phone search button: a round outlined button, as in the docs site. */
+[dir] .md-header__button[for="__search"] { margin: 0 0 0 auto; padding: 8px; border: 1px solid rgb(0 0 0 / .1); border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.md-header__button[for="__search"] svg { width: 16px; height: 16px; }
+
+/* PT / EN switch */
+.nc-langs { order: 99; display: flex; flex-shrink: 0; margin-left: 12px; overflow: hidden; border: 1px solid rgb(0 0 0 / .1); border-radius: 999px; background: #fff; font-family: var(--nc-font-body); font-size: 12px; font-weight: 700; line-height: 16px; }
+.nc-lang { padding: 8px 10.4px; color: color-mix(in srgb, var(--nc-near-black) 60%, transparent); transition: background-color .2s, color .2s; }
+.nc-lang:hover { background: var(--nc-off-white); color: color-mix(in srgb, var(--nc-near-black) 60%, transparent); }
+.nc-lang[aria-current] { background: var(--nc-burgundy); color: #fff; }
+.nc-lang[aria-current]:hover { background: var(--nc-burgundy); color: #fff; }
 .md-select__inner { border-radius: .5rem; }
 @media screen and (min-width: 60em) {
   .md-search__form { border-radius: 2rem; background: #fff; border: 1px solid rgb(0 0 0 / .12); transition: border-color .2s; }

@@ -3,7 +3,8 @@ site_url: https://labnanocell.github.io/curso-hci/
 
 theme:
   name: material
-  logo: assets/img/nanocell-logo.png
+  custom_dir: overrides  # PT / EN switch
+  logo: assets/img/nanocell-logo-header.png  # same file as lcp_pipeline/media/Nano-cell-logo.png
   favicon: assets/img/favicon.ico
   language: pt
   features:
