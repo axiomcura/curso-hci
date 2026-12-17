@@ -128,5 +128,5 @@ O `LoadData` transforma uma descrição tabular em conjuntos de imagens process�
 
 ### Para aprofundar
 
-- Use a seção [Configurando a entrada no CellProfiler](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#configurando-a-entrada-no-cellprofiler) para distinguir a entrada do AssayDev da configuração de `LoadData` usada na Analysis.
+- Use a seção [Configurando a entrada no CellProfiler](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#configurando-a-entrada-no-cellprofiler) para distinguir a entrada do AssayDev da configuração de `LoadData` usada na Analysis.
 - O [tutorial 00 — Instalar CellProfiler & Cellpose](../../40-tutoriais/install_cellprofiler/index.md) descreve a instalação e abertura do programa com o plugin Cellpose.

@@ -24,7 +24,9 @@ This GitHub repository stores the course content in Markdown, along with the ima
 Current structure:
 - `docs/` — course pages and site content
 - `docs/assets/` — images and static assets
+- `lcp_pipeline/` — copy of `docs/` from [cookiecutter-lcp](https://github.com/labnanocell/cookiecutter-lcp); edit it there, then copy it here
 - `mkdocs.yml` — MkDocs site configuration
+- `mkdocs_hooks.py` — publishes `lcp_pipeline/` in the LCP tutorial pages
 - `requirements.txt` — Python dependencies
 
 ## Audience

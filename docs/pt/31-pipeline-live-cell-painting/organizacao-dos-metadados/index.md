@@ -156,5 +156,5 @@ Metadados conectam pixels, posições e condições biológicas. `load_data.csv`
 
 ### Para aprofundar
 
-- No tutorial prático, examine a seção [Preparando os metadados](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#preparando-os-metadados) e identifique qual chave conecta cada arquivo ao seguinte.
+- No tutorial prático, examine a seção [Preparando os metadados](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#preparando-os-metadados) e identifique qual chave conecta cada arquivo ao seguinte.
 - Abra um `load_data.csv` real e teste se `Plate + Well + Site` identifica cada linha de maneira única.

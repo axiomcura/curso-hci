@@ -140,5 +140,5 @@ O AssayDev valida a ponte entre imagem e objeto mensurável. A segmentação é 
 
 ### Para aprofundar
 
-- Siga a seção [AssayDev — controle de qualidade da segmentação](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#assaydev-controle-de-qualidade-da-segmentação) para testar os módulos e salvar as montagens.
+- Siga a seção [AssayDev — controle de qualidade da segmentação](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#assaydev-controle-de-qualidade-da-segmentação) para testar os módulos e salvar as montagens.
 - Ao revisar as imagens, registre observação, resultado, interpretação e limitação separadamente.

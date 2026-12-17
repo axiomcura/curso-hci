@@ -148,5 +148,5 @@ A Analysis escala uma representação validada e transforma imagens em tabelas d
 
 ### Para aprofundar
 
-- No tutorial prático, siga a seção [Analysis — extração de features em toda a placa](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#analysis-extração-de-features-em-toda-a-placa) e use o rastreamento de entradas e saídas para identificar qual imagem alimenta cada medida.
+- No tutorial prático, siga a seção [Analysis — extração de features em toda a placa](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#analysis-extração-de-features-em-toda-a-placa) e use o rastreamento de entradas e saídas para identificar qual imagem alimenta cada medida.
 - Inspecione uma tabela exportada e classifique dez colunas como metadados, chaves ou features.

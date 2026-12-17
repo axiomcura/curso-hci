@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.4.553">
@@ -7,8 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="NanoCell Interactions Lab">
+<meta name="dcterms.date" content="2026-11-17">
 
-<title>Live Cell Painting (LCP): pipeline completo, da aquisição ao Go/No-Go</title>
+<title>Live Cell Painting (LCP): full pipeline, from acquisition to Go/No-Go</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3073,42 +3074,42 @@ vertical-align: -.125em;
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
   <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Nesta página</h2>
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#visão-geral-do-fluxo" id="toc-visão-geral-do-fluxo" class="nav-link active" data-scroll-target="#visão-geral-do-fluxo"><span class="header-section-number">1</span> Visão geral do fluxo</a></li>
-  <li><a href="#criando-o-projeto-com-o-cookiecutter-lcp" id="toc-criando-o-projeto-com-o-cookiecutter-lcp" class="nav-link" data-scroll-target="#criando-o-projeto-com-o-cookiecutter-lcp"><span class="header-section-number">2</span> Criando o projeto com o <code>cookiecutter-lcp</code></a>
+  <li><a href="#pipeline-overview" id="toc-pipeline-overview" class="nav-link active" data-scroll-target="#pipeline-overview"><span class="header-section-number">1</span> Pipeline overview</a></li>
+  <li><a href="#creating-the-project-with-cookiecutter-lcp" id="toc-creating-the-project-with-cookiecutter-lcp" class="nav-link" data-scroll-target="#creating-the-project-with-cookiecutter-lcp"><span class="header-section-number">2</span> Creating the project with <code>cookiecutter-lcp</code></a>
   <ul class="collapse">
-  <li><a href="#instalação-no-windows-harmony-2.x" id="toc-instalação-no-windows-harmony-2.x" class="nav-link" data-scroll-target="#instalação-no-windows-harmony-2.x"><span class="header-section-number">2.1</span> Instalação no Windows: Harmony 2.x</a></li>
+  <li><a href="#windows-installation-harmony-2.x" id="toc-windows-installation-harmony-2.x" class="nav-link" data-scroll-target="#windows-installation-harmony-2.x"><span class="header-section-number">2.1</span> Windows installation: Harmony 2.x</a></li>
   </ul></li>
-  <li><a href="#criando-um-novo-experimento" id="toc-criando-um-novo-experimento" class="nav-link" data-scroll-target="#criando-um-novo-experimento"><span class="header-section-number">3</span> Criando um novo experimento</a></li>
-  <li><a href="#preparando-os-metadados" id="toc-preparando-os-metadados" class="nav-link" data-scroll-target="#preparando-os-metadados"><span class="header-section-number">4</span> Preparando os metadados</a>
+  <li><a href="#creating-a-new-experiment" id="toc-creating-a-new-experiment" class="nav-link" data-scroll-target="#creating-a-new-experiment"><span class="header-section-number">3</span> Creating a new experiment</a></li>
+  <li><a href="#preparing-metadata" id="toc-preparing-metadata" class="nav-link" data-scroll-target="#preparing-metadata"><span class="header-section-number">4</span> Preparing metadata</a>
   <ul class="collapse">
   <li><a href="#load-data-generator" id="toc-load-data-generator" class="nav-link" data-scroll-target="#load-data-generator"><span class="header-section-number">4.1</span> 1. Load Data Generator</a></li>
-  <li><a href="#platemap-e-layout-generator" id="toc-platemap-e-layout-generator" class="nav-link" data-scroll-target="#platemap-e-layout-generator"><span class="header-section-number">4.2</span> 2. Platemap e Layout Generator</a></li>
+  <li><a href="#platemap-and-layout-generator" id="toc-platemap-and-layout-generator" class="nav-link" data-scroll-target="#platemap-and-layout-generator"><span class="header-section-number">4.2</span> 2. Platemap and Layout Generator</a></li>
   <li><a href="#barcode_platemap.csv" id="toc-barcode_platemap.csv" class="nav-link" data-scroll-target="#barcode_platemap.csv"><span class="header-section-number">4.3</span> 3. <code>barcode_platemap.csv</code></a></li>
   </ul></li>
-  <li><a href="#configurando-a-entrada-no-cellprofiler" id="toc-configurando-a-entrada-no-cellprofiler" class="nav-link" data-scroll-target="#configurando-a-entrada-no-cellprofiler"><span class="header-section-number">5</span> Configurando a entrada no CellProfiler</a>
+  <li><a href="#configuring-input-in-cellprofiler" id="toc-configuring-input-in-cellprofiler" class="nav-link" data-scroll-target="#configuring-input-in-cellprofiler"><span class="header-section-number">5</span> Configuring input in CellProfiler</a>
   <ul class="collapse">
-  <li><a href="#entrada-do-assaydev-módulos-internos-e-flagimage" id="toc-entrada-do-assaydev-módulos-internos-e-flagimage" class="nav-link" data-scroll-target="#entrada-do-assaydev-módulos-internos-e-flagimage"><span class="header-section-number">5.1</span> Entrada do AssayDev: módulos internos e <code>FlagImage</code></a></li>
+  <li><a href="#assaydev-input-internal-modules-and-flagimage" id="toc-assaydev-input-internal-modules-and-flagimage" class="nav-link" data-scroll-target="#assaydev-input-internal-modules-and-flagimage"><span class="header-section-number">5.1</span> AssayDev input: internal modules and <code>FlagImage</code></a></li>
   </ul></li>
-  <li><a href="#assaydev-controle-de-qualidade-da-segmentação" id="toc-assaydev-controle-de-qualidade-da-segmentação" class="nav-link" data-scroll-target="#assaydev-controle-de-qualidade-da-segmentação"><span class="header-section-number">6</span> AssayDev — controle de qualidade da segmentação</a></li>
-  <li><a href="#analysis-extração-de-features-em-toda-a-placa" id="toc-analysis-extração-de-features-em-toda-a-placa" class="nav-link" data-scroll-target="#analysis-extração-de-features-em-toda-a-placa"><span class="header-section-number">7</span> Analysis — extração de features em toda a placa</a></li>
-  <li><a href="#do-cellprofiler-ao-pipeline-de-análise" id="toc-do-cellprofiler-ao-pipeline-de-análise" class="nav-link" data-scroll-target="#do-cellprofiler-ao-pipeline-de-análise"><span class="header-section-number">8</span> Do CellProfiler ao pipeline de análise</a></li>
-  <li><a href="#ambiente-pixi-e-notebooks-marimo" id="toc-ambiente-pixi-e-notebooks-marimo" class="nav-link" data-scroll-target="#ambiente-pixi-e-notebooks-marimo"><span class="header-section-number">9</span> Ambiente Pixi e notebooks marimo</a></li>
-  <li><a href="#percorrendo-o-pipeline-nb01-nb07" id="toc-percorrendo-o-pipeline-nb01-nb07" class="nav-link" data-scroll-target="#percorrendo-o-pipeline-nb01-nb07"><span class="header-section-number">10</span> Ordem de execução dos notebooks</a></li>
-  <li><a href="#métricas-de-qualidade-e-a-decisão-gono-go" id="toc-métricas-de-qualidade-e-a-decisão-gono-go" class="nav-link" data-scroll-target="#métricas-de-qualidade-e-a-decisão-gono-go"><span class="header-section-number">11</span> Métricas de qualidade e a decisão Go/No-Go</a></li>
-  <li><a href="#checklist-final" id="toc-checklist-final" class="nav-link" data-scroll-target="#checklist-final"><span class="header-section-number">12</span> Checklist final</a></li>
-  <li><a href="#para-saber-mais" id="toc-para-saber-mais" class="nav-link" data-scroll-target="#para-saber-mais"><span class="header-section-number">13</span> Para saber mais</a></li>
+  <li><a href="#assaydev-segmentation-quality-control" id="toc-assaydev-segmentation-quality-control" class="nav-link" data-scroll-target="#assaydev-segmentation-quality-control"><span class="header-section-number">6</span> AssayDev — segmentation quality control</a></li>
+  <li><a href="#analysis-feature-extraction-across-the-whole-plate" id="toc-analysis-feature-extraction-across-the-whole-plate" class="nav-link" data-scroll-target="#analysis-feature-extraction-across-the-whole-plate"><span class="header-section-number">7</span> Analysis — feature extraction across the whole plate</a></li>
+  <li><a href="#from-cellprofiler-to-the-analysis-pipeline" id="toc-from-cellprofiler-to-the-analysis-pipeline" class="nav-link" data-scroll-target="#from-cellprofiler-to-the-analysis-pipeline"><span class="header-section-number">8</span> From CellProfiler to the analysis pipeline</a></li>
+  <li><a href="#pixi-environment-and-marimo-notebooks" id="toc-pixi-environment-and-marimo-notebooks" class="nav-link" data-scroll-target="#pixi-environment-and-marimo-notebooks"><span class="header-section-number">9</span> Pixi environment and marimo notebooks</a></li>
+  <li><a href="#walking-through-the-pipeline-nb01-nb07" id="toc-walking-through-the-pipeline-nb01-nb07" class="nav-link" data-scroll-target="#walking-through-the-pipeline-nb01-nb07"><span class="header-section-number">10</span> Notebook execution order</a></li>
+  <li><a href="#quality-metrics-and-the-gono-go-decision" id="toc-quality-metrics-and-the-gono-go-decision" class="nav-link" data-scroll-target="#quality-metrics-and-the-gono-go-decision"><span class="header-section-number">11</span> Quality metrics and the Go/No-Go decision</a></li>
+  <li><a href="#final-checklist" id="toc-final-checklist" class="nav-link" data-scroll-target="#final-checklist"><span class="header-section-number">12</span> Final checklist</a></li>
+  <li><a href="#where-to-go-from-here" id="toc-where-to-go-from-here" class="nav-link" data-scroll-target="#where-to-go-from-here"><span class="header-section-number">13</span> Where to go from here</a></li>
   </ul>
-<div class="quarto-alternate-formats"><h2>Outros formatos</h2><ul><li><a href="../../../../lcp_pipeline.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="../../../../lcp_tutorial.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Live Cell Painting (LCP): pipeline completo, da aquisição ao Go/No-Go</h1>
-<p class="subtitle lead">Curso de HCI/HCA — tutorial prático, do cookiecutter ao pipeline de perfilamento fenotípico</p>
+<h1 class="title">Live Cell Painting (LCP): full pipeline, from acquisition to Go/No-Go</h1>
+<p class="subtitle lead">HCI/HCA Course — hands-on tutorial, from cookiecutter to the phenotypic profiling pipeline</p>
 </div>
 
 
@@ -3116,16 +3117,16 @@ vertical-align: -.125em;
 <div class="quarto-title-meta">
 
     <div>
-    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
              <p>NanoCell Interactions Lab </p>
           </div>
   </div>
     
     <div>
-    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">17 de novembro de 2026</p>
+      <p class="date">November 17, 2026</p>
     </div>
   </div>
   
@@ -3137,34 +3138,34 @@ vertical-align: -.125em;
 </header>
 
 
-<p>Este tutorial percorre o pipeline de <strong>Live Cell Painting (LCP)</strong> de ponta a ponta: criar o projeto, organizar metadados, rodar o CellProfiler (AssayDev → Analysis) e, a partir daí, rodar o pipeline de análise em Python/marimo até a decisão de <strong>Go/No-Go</strong>. A ideia é que você consiga acompanhar copiando e colando os comandos, na ordem em que aparecem.</p>
+<p>This tutorial walks through the <strong>Live Cell Painting (LCP)</strong> pipeline end to end: creating the project, organizing metadata, running CellProfiler (AssayDev → Analysis), and, from there, running the Python/marimo analysis pipeline up to the <strong>Go/No-Go</strong> decision. The goal is that you can follow along by copying and pasting the commands, in the order they appear.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Antes de começar
+Before you begin
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Se você ainda não sabe <strong>o que é</strong> e <strong>por que existe</strong> o Live Cell Painting, comece pela aula <a href="https://labnanocell.github.io/curso-hci/30-ensaios-de-hca/live-cell-painting/">Live Cell Painting — Histórico e Visão geral</a> do curso. Este tutorial é a parte <strong>prática</strong> — assume que a parte conceitual já foi vista.</li>
-<li>Você precisa ter <strong>CellProfiler com o plugin RunCellpose</strong> instalado — veja o tutorial <a href="https://labnanocell.github.io/curso-hci/40-tutoriais/install_cellprofiler/">Instalar CellProfiler &amp; Cellpose</a>.</li>
-<li>Você precisa ter <strong><a href="https://pixi.sh/">Pixi</a></strong> e <strong><a href="https://git-scm.com/">Git</a></strong> instalados. Recomendamos também o <strong><a href="https://code.visualstudio.com/">VS Code</a></strong> — veja <a href="https://labnanocell.github.io/curso-hci/40-tutoriais/install_vscode/">Instalar VSCode</a> se ainda não usou.</li>
-<li>Recomendamos abrir este tutorial em uma aba do navegador e manter o terminal aberto em outra janela. No HTML, cada bloco de código tem um botão de cópia.</li>
+<li>If you don’t yet know <strong>what</strong> Live Cell Painting is and <strong>why</strong> it exists, start with the <a href="https://labnanocell.github.io/curso-hci/en/30-hca-assays/live-cell-painting/">Live Cell Painting — History and Overview</a> lesson. This tutorial is the <strong>practical</strong> part — it assumes the conceptual part has already been covered.</li>
+<li>You need <strong>CellProfiler with the RunCellpose plugin</strong> installed — see <a href="https://labnanocell.github.io/curso-hci/en/40-tutorials/install_cellprofiler/">Install CellProfiler &amp; Cellpose</a>.</li>
+<li>You need <strong><a href="https://pixi.sh/">Pixi</a></strong> and <strong><a href="https://git-scm.com/">Git</a></strong> installed. We also recommend <strong><a href="https://code.visualstudio.com/">VS Code</a></strong> — see <a href="https://labnanocell.github.io/curso-hci/en/40-tutorials/install_vscode/">Install VSCode</a> if you haven’t used it yet.</li>
+<li>We recommend opening this tutorial in one browser tab and keeping the terminal open in another window. In the HTML version, every code block has a copy button.</li>
 </ul>
 </div>
 </div>
-<section id="visão-geral-do-fluxo" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="visão-geral-do-fluxo"><span class="header-section-number">1</span> Visão geral do fluxo</h2>
-<p>O pipeline tem duas metades bem distintas, que conversam entre si através de uma pasta (<code>workspace/backend/</code>):</p>
-<pre class="text"><code>Aquisição (Cytation 5)
-    -&gt; Metadados (platemap; LoadData na Analysis)
-    -&gt; AssayDev (QC de segmentação)
-    -&gt; Analysis (extração de features)
+<section id="pipeline-overview" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="pipeline-overview"><span class="header-section-number">1</span> Pipeline overview</h2>
+<p>The pipeline has two quite distinct halves, which talk to each other through one folder (<code>workspace/backend/</code>):</p>
+<pre class="text"><code>Acquisition (Cytation 5)
+    -&gt; Metadata (platemap; LoadData in Analysis)
+    -&gt; AssayDev (segmentation QC)
+    -&gt; Analysis (feature extraction)
     -&gt; backend/ (CSV / SQLite)
-    -&gt; 00 -&gt; 01 -&gt; 04 -&gt; 02 -&gt; 03 -&gt; 05 -&gt; 06 -&gt; 07 (pipeline marimo)
+    -&gt; 00 -&gt; 01 -&gt; 04 -&gt; 02 -&gt; 03 -&gt; 05 -&gt; 06 -&gt; 07 (marimo pipeline)
     -&gt; Go / No-Go</code></pre>
 <table class="table">
 <colgroup>
@@ -3174,66 +3175,66 @@ Antes de começar
 </colgroup>
 <thead>
 <tr class="header">
-<th>Etapa</th>
-<th>Ferramenta</th>
-<th>O que produz</th>
+<th>Stage</th>
+<th>Tool</th>
+<th>What it produces</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Aquisição</td>
+<td>Acquisition</td>
 <td>Cytation 5</td>
-<td>imagens brutas por poço/site/canal</td>
+<td>raw images per well/site/channel</td>
 </tr>
 <tr class="even">
-<td>Metadados</td>
+<td>Metadata</td>
 <td>Load Data Generator + Layout Generator</td>
 <td><code>load_data.csv</code>, <code>platemap/</code>, <code>barcode_platemap.csv</code></td>
 </tr>
 <tr class="odd">
 <td>AssayDev</td>
 <td>CellProfiler (<code>assaydev.cppipe</code>)</td>
-<td>segmentação testada em 1 site/poço, montagens de QC</td>
+<td>segmentation tested on 1 site/well, QC montages</td>
 </tr>
 <tr class="even">
 <td>Analysis</td>
 <td>CellProfiler (<code>analysis.cppipe</code>)</td>
-<td><em>features</em> de todas as células, exportadas para <code>backend/</code></td>
+<td>features for every cell, exported to <code>backend/</code></td>
 </tr>
 <tr class="odd">
-<td>Pipeline de análise</td>
+<td>Analysis pipeline</td>
 <td>Python + marimo (<code>hca_pipeline</code>)</td>
-<td>perfis normalizados, PCA/UMAP/LDA, métricas de qualidade, decisão Go/No-Go</td>
+<td>normalized profiles, PCA/UMAP/LDA, quality metrics, Go/No-Go decision</td>
 </tr>
 </tbody>
 </table>
-<p>Cada etapa mora em uma pasta própria de <code>workspace/</code>, todas organizadas pelo mesmo identificador de experimento (<code>EXPERIMENT_ID</code>). Isso é o que garante que você sempre saiba onde procurar cada arquivo, independente de qual etapa do pipeline você está olhando.</p>
+<p>Every stage lives in its own folder under <code>workspace/</code>, all organized by the same experiment identifier (<code>EXPERIMENT_ID</code>). That’s what guarantees you always know where to look for a given file, no matter which stage of the pipeline you’re looking at.</p>
 </section>
-<section id="criando-o-projeto-com-o-cookiecutter-lcp" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="criando-o-projeto-com-o-cookiecutter-lcp"><span class="header-section-number">2</span> Criando o projeto com o <code>cookiecutter-lcp</code></h2>
-<p>Se você ainda não tem um projeto, instale o Cookiecutter (uma vez, no seu computador). Primeiro, confirme qual Python está sendo usado e instale o <code>pipx</code> por esse mesmo runtime:</p>
+<section id="creating-the-project-with-cookiecutter-lcp" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="creating-the-project-with-cookiecutter-lcp"><span class="header-section-number">2</span> Creating the project with <code>cookiecutter-lcp</code></h2>
+<p>If you don’t have a project yet, install Cookiecutter (once, on your machine). First, confirm which Python runtime is in use and install <code>pipx</code> through that same runtime:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">--version</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip <span class="at">--version</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">--user</span> pipx</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pipx ensurepath</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>O uso de <code>python -m pipx ensurepath</code> é importante no Windows: ele funciona mesmo quando o executável <code>pipx</code> ainda não está no <code>PATH</code> e adiciona automaticamente o diretório de scripts do Python do usuário.</p>
-<p>Depois desse comando, <strong>feche completamente o Git Bash</strong>, abra-o novamente e verifique a instalação:</p>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pipx ensurepath</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Using <code>python -m pipx ensurepath</code> matters on Windows: it works even when the <code>pipx</code> executable is not yet on <code>PATH</code>, and it automatically adds the current user’s Python scripts directory.</p>
+<p>After this command, <strong>close Git Bash completely</strong>, open it again, and verify the installation:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pipx</span> <span class="at">--version</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pipx</span> install cookiecutter</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cookiecutter</span> <span class="at">--version</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">cookiecutter</span> <span class="at">--version</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Como o caminho funciona no Windows
+How the path works on Windows
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>O diretório de scripts depende do nome da conta e da versão instalada do Python. O padrão é:</p>
+<p>The scripts directory depends on the account name and installed Python version. Its general pattern is:</p>
 <pre class="text"><code>%APPDATA%\Python\Python3xx\Scripts</code></pre>
-<p>Por exemplo, <code>Python313</code> corresponde ao Python 3.13. No Git Bash, um caminho do Windows como <code>C:\Users\&lt;usuario&gt;\...</code> aparece como <code>/c/Users/&lt;usuario&gt;/...</code>. Essa diferença é apenas a representação usada pelo terminal; não indica um problema específico do computador ou da versão do Windows.</p>
+<p>For example, <code>Python313</code> means Python 3.13. In Git Bash, a Windows path such as <code>C:\Users\&lt;user&gt;\...</code> is represented as <code>/c/Users/&lt;user&gt;/...</code>. This is only a difference in terminal path notation; it is not a laptop-specific or Windows-version-specific problem.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -3242,22 +3243,22 @@ Como o caminho funciona no Windows
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Se <code>pipx</code> ainda não for encontrado
+If <code>pipx</code> is still not found
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Descubra automaticamente o diretório de scripts correto para o Python em uso:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">&quot;import sysconfig; print(sysconfig.get_path(&#39;scripts&#39;, &#39;nt_user&#39;))&quot;</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>O resultado será semelhante a:</p>
-<pre class="text"><code>C:\Users\&lt;usuario&gt;\AppData\Roaming\Python\Python313\Scripts</code></pre>
-<p>Confirme primeiro que você fechou e reabriu o Git Bash depois de executar <code>ensurepath</code>. Somente como último recurso, converta o caminho retornado para o formato do Git Bash e adicione-o temporariamente ao <code>PATH</code>:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PATH</span><span class="st">:/c/Users/&lt;usuario&gt;/AppData/Roaming/Python/Python313/Scripts&quot;</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Substitua <code>&lt;usuario&gt;</code> e <code>Python313</code> pelos valores do seu computador. Esse <code>export</code> vale apenas para a sessão atual. Para torná-lo persistente seria necessário colocá-lo em <code>~/.bashrc</code>, mas <code>python -m pipx ensurepath</code> seguido da reabertura do terminal é a solução recomendada.</p>
+<p>Automatically discover the correct scripts directory for the Python runtime in use:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">&quot;import sysconfig; print(sysconfig.get_path(&#39;scripts&#39;, &#39;nt_user&#39;))&quot;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The result will look similar to:</p>
+<pre class="text"><code>C:\Users\&lt;user&gt;\AppData\Roaming\Python\Python313\Scripts</code></pre>
+<p>First confirm that you closed and reopened Git Bash after running <code>ensurepath</code>. Only as a last resort, convert the returned path to Git Bash notation and add it temporarily to <code>PATH</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PATH</span><span class="st">:/c/Users/&lt;user&gt;/AppData/Roaming/Python/Python313/Scripts&quot;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Replace <code>&lt;user&gt;</code> and <code>Python313</code> with the values from your computer. This <code>export</code> applies only to the current session. Making it persistent would require adding it to <code>~/.bashrc</code>, but <code>python -m pipx ensurepath</code> followed by reopening the terminal is the recommended solution.</p>
 </div>
 </div>
-<p>Gere o projeto a partir do template do laboratório:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cookiecutter</span> gh:labnanocell/cookiecutter-lcp</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>O Cookiecutter vai perguntar alguns campos. Os dois primeiros são obrigatórios; os demais são opcionais e ajudam a compor o nome do repositório:</p>
+<p>Generate the project from the lab’s template:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cookiecutter</span> gh:labnanocell/cookiecutter-lcp</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Cookiecutter will ask a few fields. The first two are required; the rest are optional and help compose the repository name:</p>
 <pre class="text"><code>author_name (Your Name): Marcelo Bispo
 author_email (you@example.com): bispo@unicamp.br
 org_name (nanocell-interactions-lab-unicamp):
@@ -3269,21 +3270,21 @@ perturbation_category ():
 nanoparticle (): npps
 drug ():
 genetic ():</code></pre>
-<p>O nome do repositório (<code>repo_name</code>) é montado automaticamente a partir desses campos — por exemplo <code>lcp-nanotoxicology-huh7-npps</code>. Ele <strong>não é</strong> o nome de um experimento específico: é o repositório “guarda-chuva” que vai acumular todos os experimentos do seu projeto de pós-graduação.</p>
+<p>The repository name (<code>repo_name</code>) is assembled automatically from these fields — for example <code>lcp-nanotoxicology-huh7-npps</code>. It is <strong>not</strong> the name of a single experiment: it’s the umbrella repository that will accumulate every experiment in your graduate project.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Escolha o <code>repo_name</code> com cuidado
+Choose <code>repo_name</code> carefully
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Trocar o nome do repositório depois é bem desestimulado (afeta o link do GitHub, do REDU, e qualquer coisa que você já tenha compartilhado). Pense nele como <code>&lt;modalidade&gt;-&lt;foco&gt;-&lt;modelo&gt;</code> e teste se descreve bem o projeto <strong>inteiro</strong>, não só o primeiro experimento.</p>
+<p>Renaming the repository later is strongly discouraged (it affects the GitHub link, REDU, and anything you’ve already shared). Think of it as <code>&lt;modality&gt;-&lt;focus&gt;-&lt;model&gt;</code> and check that it describes the <strong>whole</strong> project, not just the first experiment.</p>
 </div>
 </div>
-<p>Isso cria a estrutura abaixo (ainda sem nenhum experimento dentro):</p>
+<p>This creates the structure below (with no experiment inside it yet):</p>
 <pre class="text"><code>&lt;repo_name&gt;/
 ├── images/
 ├── workspace/
@@ -3292,126 +3293,120 @@ Escolha o <code>repo_name</code> com cuidado
 │   ├── load_data_csv/
 │   ├── pipelines/
 │   │   └── templates/                 # assaydev.cppipe, analysis.cppipe
-│   ├── hca_pipeline/                   # pacote Python compartilhado (config, io, normalize, ...)
+│   ├── hca_pipeline/                   # shared Python package (config, io, normalize, ...)
 │   ├── assaydev/
 │   ├── segmentation/
 │   │   └── cellpose/
-│   │       ├── model/                  # modelos de segmentação já treinados
+│   │       ├── model/                  # already-trained segmentation models
 │   │       └── training/
 │   ├── analysis/
-│   │   └── templates/                  # notebooks marimo 01→07
+│   │   └── templates/                  # marimo notebooks 00-&gt;07
 │   ├── profiles/
 │   ├── backend/
 │   └── models/
 ├── workspace_dl/
 └── pixi.toml</code></pre>
-<p>Note que <strong>nenhuma pasta é por experimento ainda</strong>. As subpastas <code>templates/</code> são material permanente — cada vez que você começar um novo experimento, você vai copiar delas, não editá-las diretamente. <code>hca_pipeline/</code> e <code>segmentation/cellpose/{model,training}/</code> também não são por experimento: existem uma única vez e são compartilhados por todos os experimentos do repositório.</p>
-<p>Feito isso, inicialize o Git e crie o repositório remoto:</p>
+<p>Notice that <strong>no folder is per-experiment yet</strong>. The <code>templates/</code> subfolders are permanent library material — every time you start a new experiment, you’ll copy from them, not edit them directly. <code>hca_pipeline/</code> and <code>segmentation/cellpose/{model,training}/</code> are not per-experiment either: they exist once and are shared by every experiment in the repository.</p>
+<p>Once that’s done, initialize Git and create the remote repository:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="op">&lt;</span>repo_name<span class="op">&gt;</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Initial scaffold via cookiecutter-lcp&quot;</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin <span class="op">&lt;</span>URL-do-seu-repo-no-GitHub<span class="op">&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin <span class="op">&lt;</span>URL-of-your-repo-on-GitHub<span class="op">&gt;</span></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-M</span> main</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Instale o ambiente computacional (Pixi cuida de todas as dependências Python — <code>marimo</code>, <code>pandas</code>, <code>scikit-learn</code>, <code>pycytominer</code>, <code>copairs</code>, etc.).</p>
-<section id="instalação-no-windows-harmony-2.x" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="instalação-no-windows-harmony-2.x"><span class="header-section-number">2.1</span> Instalação no Windows: Harmony 2.x</h3>
-<p>O <code>harmonypy</code> 2.x <strong>não possui wheel para Windows</strong>. Por isso, nesse sistema o <code>pixi install</code> precisa compilar o pacote a partir do código-fonte.</p>
-<p>Antes de instalar o ambiente, abra o <strong>Visual Studio Installer</strong>, selecione <strong>Modificar</strong> na instalação do Visual Studio Build Tools e instale:</p>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Install the computational environment (Pixi handles every Python dependency — <code>marimo</code>, <code>pandas</code>, <code>scikit-learn</code>, <code>pycytominer</code>, <code>copairs</code>, etc.).</p>
+<section id="windows-installation-harmony-2.x" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="windows-installation-harmony-2.x"><span class="header-section-number">2.1</span> Windows installation: Harmony 2.x</h3>
+<p><code>harmonypy</code> 2.x <strong>does not provide a Windows wheel</strong>. On Windows, <code>pixi install</code> must therefore build the package from source.</p>
+<p>Before installing the environment, open <strong>Visual Studio Installer</strong>, choose <strong>Modify</strong> for the Visual Studio Build Tools installation, and install:</p>
 <ul>
-<li>o workload <strong>Desktop development with C++</strong> (<strong>Desenvolvimento para desktop com C++</strong>);</li>
-<li>o toolset <strong>ClangCL</strong> (componente de ferramentas Clang para C++ no Windows).</li>
+<li>the <strong>Desktop development with C++</strong> workload;</li>
+<li>the <strong>ClangCL</strong> toolset (the Clang tools for C++ on Windows component).</li>
 </ul>
-<p>Depois, abra o <strong>Prompt de Comando (<code>cmd.exe</code>)</strong>, entre na raiz do projeto criado pelo Cookiecutter e execute:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode bat code-with-copy"><code class="sourceCode dosbat"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="va">CMAKE_GENERATOR</span>=Visual Studio 18 2026</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="va">CMAKE_GENERATOR_TOOLSET</span>=ClangCL</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>pixi install</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>pixi run python <span class="at">-c</span> <span class="st">&quot;import harmonypy, inmoose; print(&#39;harmonypy&#39;, harmonypy.__version__); print(&#39;inmoose importado&#39;)&quot;</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>As duas variáveis selecionam explicitamente o gerador do Visual Studio e o compilador ClangCL para o build. Elas valem apenas para a janela atual do Prompt de Comando. O último comando valida tanto o Harmony quanto o <code>inmoose</code>; a instalação só deve ser considerada concluída se os dois imports funcionarem.</p>
+<p>Then open <strong>Command Prompt (<code>cmd.exe</code>)</strong>, go to the root of the project created by Cookiecutter, and run:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bat code-with-copy"><code class="sourceCode dosbat"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>scripts\install_windows.bat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script finds Visual Studio 2022 or 2026, selects the ClangCL compiler, installs the environment, and then imports Harmony and <code>inmoose</code>. Consider the installation complete only when it prints the <code>harmonypy</code> version and <code>inmoose imported</code>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Diagnóstico de erros comuns no Windows
+Diagnosing common Windows errors
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><code>No CMAKE_CXX_COMPILER could be found</code></strong> ou mensagem indicando que o compilador não foi encontrado: confirme que o workload <strong>Desktop development with C++</strong> está instalado. Feche e abra novamente o Prompt de Comando após modificar o Visual Studio.</li>
-<li><strong><code>Generator toolset: ClangCL ... not found</code></strong> ou erro envolvendo <code>clang-cl</code>: volte ao Visual Studio Installer e adicione o componente Clang/LLVM para C++ no Windows. O workload sozinho pode não incluir esse componente em todas as instalações.</li>
-<li><strong><code>Could not create named generator Visual Studio 18 2026</code></strong>: o CMake não encontrou essa versão do Visual Studio. Confirme que o Visual Studio Build Tools 2026 está instalado e execute novamente em uma nova janela do Prompt de Comando.</li>
-<li><strong>Os comandos <code>set</code> não surtiram efeito</strong>: o bloco acima usa a sintaxe do <code>cmd.exe</code>, não a do PowerShell nem a do Git Bash. Execute-o no Prompt de Comando.</li>
-<li><strong><code>ModuleNotFoundError: harmonypy</code> ou <code>ModuleNotFoundError: inmoose</code></strong>: a instalação não terminou corretamente. Na raiz do projeto, configure novamente as duas variáveis e rode <code>pixi install -v</code> para ver a etapa exata que falhou; depois repita o comando de validação.</li>
+<li><strong><code>vswhere.exe was not found</code></strong> or <strong><code>no supported Visual Studio C++ Build Tools installation was found</code></strong>: install Visual Studio Build Tools 2022 or 2026 with the <strong>Desktop development with C++</strong> workload. Then open a new Command Prompt window.</li>
+<li><strong><code>ClangCL is not installed in them</code></strong>: in Visual Studio Installer, add <strong>C++ Clang Compiler for Windows</strong> and <strong>MSBuild support for LLVM (clang-cl) toolset</strong> to the same installation. The workload may not include them.</li>
+<li><strong><code>ModuleNotFoundError: harmonypy</code> or <code>ModuleNotFoundError: inmoose</code></strong>: installation did not finish correctly. Run <code>scripts\pixi_windows.bat install -v</code> to see the step that fails, then run <code>scripts\install_windows.bat</code> again.</li>
 </ul>
 </div>
 </div>
-<p>Nos demais sistemas, instale normalmente:</p>
+<p>On other operating systems, install normally:</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> install</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run check</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>No Windows, depois que o comando específico acima terminar sem erros, rode também <code>pixi run check</code>. Esse comando executa <code>scripts/check_environment.py</code>, que tenta importar cada pacote necessário. Se ele imprimir <code>Environment check passed.</code>, está tudo certo.</p>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run check</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>On Windows, after the script above finishes successfully, also run <code>scripts\pixi_windows.bat run check</code>. It executes <code>scripts/check_environment.py</code>, which tries to import every required package. If it prints <code>Environment check passed.</code>, you’re good to go.</p>
 </section>
 </section>
-<section id="criando-um-novo-experimento" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="criando-um-novo-experimento"><span class="header-section-number">3</span> Criando um novo experimento</h2>
-<p>Cada experimento recebe um <code>EXPERIMENT_ID</code> no formato:</p>
+<section id="creating-a-new-experiment" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="creating-a-new-experiment"><span class="header-section-number">3</span> Creating a new experiment</h2>
+<p>Every experiment gets an <code>EXPERIMENT_ID</code> in the format:</p>
 <pre class="text"><code>YYYY_MM_DD_CellLine_Treatment_Condition</code></pre>
-<p>Exemplo: <code>2025_06_28_Huh7_NPPS_24h</code>. Defina a variável de ambiente e crie a estrutura de pastas desse experimento, copiando o conteúdo de cada <code>templates/</code>:</p>
+<p>Example: <code>2025_06_28_Huh7_NPPS_24h</code>. Set the environment variable and create that experiment’s folder structure, copying the contents of each <code>templates/</code>:</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">EXP</span><span class="op">=</span>2025_06_28_Huh7_NPPS_24h</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># imagens e (opcional) correção de iluminação</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># images and (optional) illumination correction</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> images/<span class="va">$EXP</span>/images</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> images/<span class="va">$EXP</span>/illum</span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># metadados — copiado de templates/, você vai editar em seguida</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># metadata — copied from templates/, you&#39;ll edit it next</span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/metadata/<span class="va">$EXP</span>/platemap</span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> workspace/metadata/templates/<span class="pp">*</span> workspace/metadata/<span class="va">$EXP</span>/</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co"># pipelines .cppipe — copiado de templates/, você vai adaptar em seguida</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co"># .cppipe pipelines — copied from templates/, you&#39;ll adapt them next</span></span>
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/pipelines/<span class="va">$EXP</span></span>
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> workspace/pipelines/templates/<span class="pp">*</span> workspace/pipelines/<span class="va">$EXP</span>/</span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"># QC de segmentação e saída da segmentação real</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co"># segmentation QC and the real segmentation output</span></span>
 <span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/assaydev/<span class="va">$EXP</span>/outlines_qc</span>
 <span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/segmentation/cellpose/objects/<span class="va">$EXP</span></span>
 <span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co"># notebooks de análise — copiado de templates/</span></span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/analysis/<span class="va">$EXP</span>/analysis</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> workspace/analysis/templates/<span class="pp">*</span> workspace/analysis/<span class="va">$EXP</span>/analysis/</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co"># analysis notebooks and their output folders</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run new-experiment <span class="va">$EXP</span></span>
 <span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co"># saídas pesadas (não sobem para o GitHub) e perfis</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co"># heavy outputs (never pushed to GitHub) and profiles</span></span>
 <span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/backend/<span class="va">$EXP</span></span>
 <span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/profiles/<span class="va">$EXP</span></span>
 <span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace/models/<span class="va">$EXP</span></span>
 <span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace_dl/<span class="va">$EXP</span>/notebooks</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Confirme com <code>tree -L 4</code> (ou <code>find . -maxdepth 4</code>) que a estrutura ficou como esperado antes de seguir para a próxima etapa. A partir daqui, todo o resto do tutorial usa esse mesmo <code>EXPERIMENT_ID</code>.</p>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> workspace_dl/<span class="va">$EXP</span>/notebooks</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Confirm with <code>tree -L 4</code> (or <code>find . -maxdepth 4</code>) that the structure looks as expected before moving to the next step. Everything else in this tutorial uses this same <code>EXPERIMENT_ID</code>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Depois de criado, evite renomear
+Avoid renaming once created
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Uma vez que você começou a preencher metadados e a rodar o CellProfiler apontando para esse <code>EXPERIMENT_ID</code>, renomeá-lo depois significa corrigir caminhos em vários lugares (<code>.cppipe</code>, <code>load_data.csv</code>, <code>barcode_platemap.csv</code>). Vale a pena checar o nome com calma antes de seguir.</p>
+<p>Once you’ve started filling in metadata and running CellProfiler against this <code>EXPERIMENT_ID</code>, renaming it later means fixing paths in several places (<code>.cppipe</code>, <code>load_data.csv</code>, <code>barcode_platemap.csv</code>). It’s worth double-checking the name before moving on.</p>
 </div>
 </div>
 </section>
-<section id="preparando-os-metadados" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="preparando-os-metadados"><span class="header-section-number">4</span> Preparando os metadados</h2>
-<p>Esta etapa cria os arquivos usados posteriormente pelo módulo <code>LoadData</code> no pipeline de <strong>Analysis</strong>. No <strong>AssayDev</strong>, o laboratório mantém os módulos <code>Images</code>, <code>Metadata</code>, <code>NamesAndTypes</code> e <code>Groups</code> do template e usa <code>FlagImage</code> para selecionar o sítio de desenvolvimento.</p>
+<section id="preparing-metadata" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="preparing-metadata"><span class="header-section-number">4</span> Preparing metadata</h2>
+<p>This step creates the files later used by the <code>LoadData</code> module in the <strong>Analysis</strong> pipeline. In <strong>AssayDev</strong>, the lab keeps the template’s <code>Images</code>, <code>Metadata</code>, <code>NamesAndTypes</code>, and <code>Groups</code> modules and uses <code>FlagImage</code> to select the development site.</p>
 <section id="load-data-generator" class="level3" data-number="4.1">
 <h3 data-number="4.1" class="anchored" data-anchor-id="load-data-generator"><span class="header-section-number">4.1</span> 1. Load Data Generator</h3>
-<p>O laboratório usa dois programas (atalhos nos computadores do laboratório) pensados para o Live Cell Painting no Cytation 5:</p>
+<p>The lab uses two programs (shortcuts on the lab computers) designed for Live Cell Painting on the Cytation 5:</p>
 <ul>
-<li><strong>Load Data Generator (LDG)</strong> — gera os arquivos com a localização e as informações mínimas de cada imagem;</li>
-<li><strong>Layout Generator</strong> — converte o <em>platemap</em> em arquivos de metadados experimentais.</li>
+<li><strong>Load Data Generator (LDG)</strong> — generates the files with each image’s location and minimal metadata;</li>
+<li><strong>Layout Generator</strong> — converts the platemap into experimental metadata files.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -3419,36 +3414,36 @@ Depois de criado, evite renomear
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Download para quem está fora do laboratório
+Download for users outside the lab
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Esses programas foram desenvolvidos por <strong>Fernanda Garcia Fossa</strong> e estão disponíveis publicamente no repositório <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/tree/main/metadata"><code>broadinstitute/scripts_notebooks_fossa</code></a>. No repositório, o programa chamado de <strong>Layout Generator</strong> neste curso aparece com o nome <strong>Layout to CSV</strong>.</p>
-<p>Para usar no Windows, baixe os dois executáveis:</p>
+<p>These programs were developed by <strong>Fernanda Garcia Fossa</strong> and are publicly available in the <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/tree/main/metadata"><code>broadinstitute/scripts_notebooks_fossa</code></a> repository. In that repository, the program referred to as <strong>Layout Generator</strong> in this course is named <strong>Layout to CSV</strong>.</p>
+<p>On Windows, download both executables:</p>
 <ul>
-<li><a href="https://github.com/broadinstitute/scripts_notebooks_fossa/raw/refs/heads/main/metadata/app/Load%20Data%20Generator.exe">Baixar <code>Load Data Generator.exe</code></a>;</li>
-<li><a href="https://github.com/broadinstitute/scripts_notebooks_fossa/raw/refs/heads/main/metadata/app/Layout%20to%20CSV.exe">Baixar <code>Layout to CSV.exe</code></a>.</li>
+<li><a href="https://github.com/broadinstitute/scripts_notebooks_fossa/raw/refs/heads/main/metadata/app/Load%20Data%20Generator.exe">Download <code>Load Data Generator.exe</code></a>;</li>
+<li><a href="https://github.com/broadinstitute/scripts_notebooks_fossa/raw/refs/heads/main/metadata/app/Layout%20to%20CSV.exe">Download <code>Layout to CSV.exe</code></a>.</li>
 </ul>
-<p>Salve os arquivos em uma pasta conhecida e abra cada programa com um clique duplo. Eles são voltados ao <strong>Cytation 5</strong> e reconhecem as imagens usando o padrão de nomes produzido por esse equipamento. Consulte também as <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/blob/main/metadata/README.md">instruções e os arquivos de exemplo</a>.</p>
-<p>Para outros sistemas operacionais, o mesmo repositório disponibiliza os notebooks <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/blob/main/metadata/Load_Data_Generator.ipynb"><code>Load_Data_Generator.ipynb</code></a> e <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/blob/main/metadata/Layout_to_CSV.ipynb"><code>Layout_to_CSV.ipynb</code></a>.</p>
-<p>Esta é uma solução provisória para tornar o curso acessível fora do laboratório. No futuro, esses programas serão substituídos por ferramentas mantidas diretamente no fluxo do curso.</p>
+<p>Save the files in a known folder and double-click each program to open it. They are designed for the <strong>Cytation 5</strong> and recognize images using the file-naming convention produced by that instrument. See the repository’s <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/blob/main/metadata/README.md">instructions and example files</a> as well.</p>
+<p>For other operating systems, the same repository provides the <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/blob/main/metadata/Load_Data_Generator.ipynb"><code>Load_Data_Generator.ipynb</code></a> and <a href="https://github.com/broadinstitute/scripts_notebooks_fossa/blob/main/metadata/Layout_to_CSV.ipynb"><code>Layout_to_CSV.ipynb</code></a> notebooks.</p>
+<p>This is a temporary solution to make the course usable outside the lab. These programs will eventually be replaced by tools maintained directly within the course workflow.</p>
 </div>
 </div>
-<p>Rodando o LDG:</p>
+<p>Running the LDG:</p>
 <ol type="1">
-<li><p>Selecione a pasta com as imagens do experimento, por exemplo:</p>
-<pre class="text"><code>images/$EXP/images/protocolo_aquisicao/</code></pre>
-<p><strong>Não renomeie pastas ou arquivos depois deste passo</strong> — o CellProfiler perde a referência.</p></li>
-<li><p>O programa reconhece os canais pelo nome dos arquivos. No Live Cell Painting, o padrão é:</p>
+<li><p>Select the folder containing the experiment’s images, for example:</p>
+<pre class="text"><code>images/$EXP/images/acquisition_protocol/</code></pre>
+<p><strong>Do not rename folders or files after this step</strong> — CellProfiler will lose the reference.</p></li>
+<li><p>The program recognizes channels from the image file names. In Live Cell Painting, the convention is:</p>
 <ul>
 <li>GFP → <strong>AOGFP</strong></li>
 <li>Propidium Iodide → <strong>AOPI</strong></li>
-<li>DAPI (se usado) → <strong>Nuclei</strong></li>
+<li>DAPI (if used) → <strong>Nuclei</strong></li>
 </ul></li>
-<li><p>Clique <strong>OK</strong>. Ele roda rápido e fecha, criando uma subpasta <code>load_data_csv/</code> dentro da pasta de imagens.</p></li>
+<li><p>Click <strong>OK</strong>. It runs quickly and closes, creating a <code>load_data_csv/</code> subfolder inside the image folder.</p></li>
 </ol>
-<p>Se você tem replicatas biológicas feitas em dias diferentes, repita o processo uma vez por dia/pasta.</p>
-<p>A pasta <code>load_data_csv/</code> gerada contém três arquivos:</p>
+<p>If you have biological replicates run on different days, repeat this once per day/folder.</p>
+<p>The generated <code>load_data_csv/</code> folder contains three files:</p>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -3456,32 +3451,32 @@ Download para quem está fora do laboratório
 </colgroup>
 <thead>
 <tr class="header">
-<th>Arquivo</th>
-<th>Conteúdo</th>
+<th>File</th>
+<th>Contents</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>load_data.csv</code></td>
-<td>referência principal: canais, poços, sites, placas</td>
+<td>main reference: channels, wells, sites, plates</td>
 </tr>
 <tr class="even">
 <td><code>load_data_with_illum.csv</code></td>
-<td>só é usado se houver correção de iluminação (raro no Cytation 5)</td>
+<td>only used if there is illumination correction (rare on the Cytation 5)</td>
 </tr>
 <tr class="odd">
 <td><code>metadata_representative_cells.csv</code></td>
-<td>usado depois para identificar imagens representativas</td>
+<td>used later to identify representative images</td>
 </tr>
 </tbody>
 </table>
-<p>Depois de confirmar que os três arquivos foram gerados corretamente, mova (ou renomeie por replicata, ex. <code>load_data_csv_R1/</code>) esse conteúdo para <code>workspace/load_data_csv/$EXP/</code> no seu projeto.</p>
+<p>After confirming the three files were generated correctly, move (or rename per replicate, e.g. <code>load_data_csv_R1/</code>) that content into <code>workspace/load_data_csv/$EXP/</code> in your project.</p>
 </section>
-<section id="platemap-e-layout-generator" class="level3" data-number="4.2">
-<h3 data-number="4.2" class="anchored" data-anchor-id="platemap-e-layout-generator"><span class="header-section-number">4.2</span> 2. Platemap e Layout Generator</h3>
-<p>O Layout Generator precisa de um <strong>platemap</strong>: uma tabela em que cada poço interno contém exatamente 4 campos, separados por um único espaço, na ordem:</p>
-<pre class="text"><code>Linhagem Tratamento Concentração Tipo</code></pre>
-<p>Exemplo válido: <code>Huh7 NPPS 1000 trt</code>.</p>
+<section id="platemap-and-layout-generator" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="platemap-and-layout-generator"><span class="header-section-number">4.2</span> 2. Platemap and Layout Generator</h3>
+<p>The Layout Generator needs a <strong>platemap</strong>: a table where each interior well contains exactly 4 fields, separated by a single space, in this order:</p>
+<pre class="text"><code>CellLine Treatment Concentration Type</code></pre>
+<p>Valid example: <code>Huh7 NPPS 1000 trt</code>.</p>
 <table class="table">
 <colgroup>
 <col style="width: 25%">
@@ -3491,68 +3486,68 @@ Download para quem está fora do laboratório
 </colgroup>
 <thead>
 <tr class="header">
-<th>Campo</th>
-<th>Descrição</th>
-<th>Exemplo</th>
-<th>Observação</th>
+<th>Field</th>
+<th>Description</th>
+<th>Example</th>
+<th>Note</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Linhagem</td>
-<td>linhagem celular</td>
+<td>1. Cell line</td>
+<td>cell line name</td>
 <td><code>Huh7</code></td>
-<td>mesmo formato sempre; evite <code>HUH7</code>/<code>Huh-7</code></td>
+<td>same format always; avoid <code>HUH7</code>/<code>Huh-7</code></td>
 </tr>
 <tr class="even">
-<td>2. Tratamento</td>
-<td>composto/nanopartícula</td>
+<td>2. Treatment</td>
+<td>compound/nanoparticle</td>
 <td><code>NPPS</code></td>
-<td>sem espaços (<code>NonTreated</code>, não <code>Non treated</code>)</td>
+<td>no spaces (<code>NonTreated</code>, not <code>Non treated</code>)</td>
 </tr>
 <tr class="odd">
-<td>3. Concentração</td>
-<td>valor numérico</td>
+<td>3. Concentration</td>
+<td>numeric value</td>
 <td><code>1000</code></td>
-<td>sem unidade — documente a unidade separadamente</td>
+<td>no units — document units separately</td>
 </tr>
 <tr class="even">
-<td>4. Tipo</td>
-<td>papel do poço</td>
+<td>4. Type</td>
+<td>well role</td>
 <td><code>trt</code>, <code>negcon</code>, <code>poscon</code></td>
-<td>minúsculo, sem espaço</td>
+<td>lowercase, no spaces</td>
 </tr>
 </tbody>
 </table>
-<p>A primeira linha e a primeira coluna da tabela ficam vazias (representam as bordas da placa). Poços que foram usados só para ajustar a aquisição (“poços de sacrifício”) devem ficar <strong>em branco</strong>, não recebem as 4 informações — caso contrário a análise vai tentar referenciar imagens que não existem.</p>
+<p>The first row and first column of the table stay blank (they represent the plate borders). Wells that were used only to adjust acquisition (“sacrificial wells”) must be left <strong>blank</strong> rather than filled with the 4 fields — otherwise the analysis will try to reference images that don’t exist.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-O Layout Generator é sensível a inconsistências
+The Layout Generator is sensitive to inconsistency
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>HUH-7 Polystyrene_0.42um C-1-0.1g/L trt</code> <strong>não</strong> vai ser reconhecido — o resultado sai sem os seus dados. Mantenha o padrão de 4 campos, um espaço, rigorosamente.</p>
+<p><code>HUH-7 Polystyrene_0.42um C-1-0.1g/L trt</code> will <strong>not</strong> be recognized — the output spreadsheet comes back without your data. Keep the 4-field, single-space pattern rigorous.</p>
 </div>
 </div>
-<p>Passo a passo no Layout Generator:</p>
+<p>Step by step in the Layout Generator:</p>
 <ol type="1">
-<li>Informe o número de poços da placa (ex.: <code>96</code>).</li>
-<li>Selecione o arquivo de platemap.</li>
-<li>Preencha os rótulos de cada nome único encontrado (<code>Cell_Type</code>, <code>Treatment</code>, <code>Concentration</code>, <code>Control_Type</code>).</li>
-<li>Escolha como pasta de saída a pasta <code>metadata/</code> do seu projeto. O programa cria uma subpasta <code>platemap/</code> com o layout convertido (<code>layout_dayN.csv</code> e <code>.txt</code>).</li>
+<li>Enter the number of wells on the plate (e.g. <code>96</code>).</li>
+<li>Select the platemap file.</li>
+<li>Fill in the labels for each unique name found (<code>Cell_Type</code>, <code>Treatment</code>, <code>Concentration</code>, <code>Control_Type</code>).</li>
+<li>Choose your project’s <code>metadata/</code> folder as the output. The program creates a <code>platemap/</code> subfolder with the converted layout (<code>layout_dayN.csv</code> and <code>.txt</code>).</li>
 </ol>
-<p>Se o experimento foi feito em vários dias independentes, repita para cada dia.</p>
+<p>If the experiment spans several independent days, repeat once per day.</p>
 </section>
 <section id="barcode_platemap.csv" class="level3" data-number="4.3">
 <h3 data-number="4.3" class="anchored" data-anchor-id="barcode_platemap.csv"><span class="header-section-number">4.3</span> 3. <code>barcode_platemap.csv</code></h3>
-<p>Preencha uma linha por ID de placa gerado pela conversão para Parquet. Quando cada replicata produz uma única saída do CellProfiler, preencha uma linha por replicata.</p>
+<p>Enter one row per plate ID generated during Parquet conversion. When each replicate produces one CellProfiler output, enter one row per replicate.</p>
 <ul>
-<li><code>Assay_Plate_Barcode</code> deve corresponder ao ID gravado pelo conversor.</li>
-<li><code>Plate_Map_Name</code> é o nome do arquivo de layout em <code>platemap/</code>. A extensão <code>.txt</code> funciona quando o conteúdo está em formato CSV, separado por vírgulas e com as colunas esperadas.</li>
+<li><code>Assay_Plate_Barcode</code> must match the plate ID written by the converter.</li>
+<li><code>Plate_Map_Name</code> is the name of the layout file under <code>platemap/</code>. A <code>.txt</code> extension works when the contents are comma-separated CSV with the expected columns.</li>
 </ul>
 <table class="table">
 <colgroup>
@@ -3561,31 +3556,31 @@ O Layout Generator é sensível a inconsistências
 </colgroup>
 <thead>
 <tr class="header">
-<th>Saída em <code>workspace/backend/$EXP/</code></th>
-<th>ID em <code>Assay_Plate_Barcode</code></th>
+<th>Output under <code>workspace/backend/$EXP/</code></th>
+<th>ID in <code>Assay_Plate_Barcode</code></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Pasta <code>R1/</code> com <code>Image.csv</code>, <code>Cells.csv</code>, <code>Cytoplasm.csv</code> e <code>Nuclei.csv</code></td>
+<td>Folder <code>R1/</code> containing <code>Image.csv</code>, <code>Cells.csv</code>, <code>Cytoplasm.csv</code>, and <code>Nuclei.csv</code></td>
 <td><code>R1</code></td>
 </tr>
 <tr class="even">
-<td>Banco <code>R1.sqlite</code> na raiz do experimento</td>
+<td>Database <code>R1.sqlite</code> at the experiment root</td>
 <td><code>R1</code></td>
 </tr>
 <tr class="odd">
-<td>Banco <code>R1/Plate_1.sqlite</code> em uma subpasta</td>
+<td>Database <code>R1/Plate_1.sqlite</code> in a subfolder</td>
 <td><code>R1_Plate_1</code></td>
 </tr>
 </tbody>
 </table>
-<p>Para os CSVs em <code>R1/</code>, use:</p>
+<p>For CSVs in <code>R1/</code>, enter:</p>
 <pre class="csv"><code>Assay_Plate_Barcode,Plate_Map_Name
 R1,layout_R1.txt</code></pre>
-<p>Se a mesma replicata for exportada como <code>R1/Plate_1.sqlite</code>, substitua <code>R1</code> por <code>R1_Plate_1</code> na linha existente e mantenha <code>layout_R1.txt</code> na segunda coluna.</p>
-<p>Salve como <code>workspace/metadata/$EXP/barcode_platemap.csv</code> (o template já deixou um exemplo em <code>workspace/metadata/templates/</code>, adapte-o em vez de criar do zero).</p>
-<p>Ao final desta etapa você deve ter, dentro de <code>workspace/metadata/$EXP/</code>:</p>
+<p>If the same replicate is exported as <code>R1/Plate_1.sqlite</code>, replace <code>R1</code> with <code>R1_Plate_1</code> in the existing row and keep <code>layout_R1.txt</code> in the second column.</p>
+<p>Save it as <code>workspace/metadata/$EXP/barcode_platemap.csv</code> (the template already includes an example under <code>workspace/metadata/templates/</code> — adapt it instead of starting from scratch).</p>
+<p>By the end of this step you should have, inside <code>workspace/metadata/$EXP/</code>:</p>
 <pre class="text"><code>workspace/metadata/2025_06_28_Huh7_NPPS_24h/
 ├── barcode_platemap.csv
 └── platemap/
@@ -3593,73 +3588,73 @@ R1,layout_R1.txt</code></pre>
     └── layout_day1.txt</code></pre>
 </section>
 </section>
-<section id="configurando-a-entrada-no-cellprofiler" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="configurando-a-entrada-no-cellprofiler"><span class="header-section-number">5</span> Configurando a entrada no CellProfiler</h2>
-<p>Abra o CellProfiler no ambiente com os plugins (Cellpose incluído) — veja <a href="https://labnanocell.github.io/curso-hci/40-tutoriais/install_cellprofiler/">Instalar CellProfiler &amp; Cellpose</a> se ainda não configurou.</p>
+<section id="configuring-input-in-cellprofiler" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="configuring-input-in-cellprofiler"><span class="header-section-number">5</span> Configuring input in CellProfiler</h2>
+<p>Open CellProfiler in the environment with plugins (Cellpose included) — see <a href="https://labnanocell.github.io/curso-hci/en/40-tutorials/install_cellprofiler/">Install CellProfiler &amp; Cellpose</a> if you haven’t set it up yet.</p>
 <div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate cp_cellpose</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cellprofiler</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">cellprofiler</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Aviso
+Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>No Windows, permaneça no drive <code>C:</code> para abrir o CellProfiler — abrir a partir de outro drive (ex. <code>D:</code>) costuma gerar erro.</p>
+<p>On Windows, stay on the <code>C:</code> drive to open CellProfiler — opening it from another drive (e.g. <code>D:</code>) tends to error out.</p>
 </div>
 </div>
-<p>Copie <code>assaydev.cppipe</code> e <code>analysis.cppipe</code> de <code>workspace/pipelines/$EXP/</code> (você já os copiou de <code>templates/</code> na etapa de criação do experimento) e abra o <code>assaydev.cppipe</code> primeiro.</p>
-<section id="entrada-do-assaydev-módulos-internos-e-flagimage" class="level3" data-number="5.1">
-<h3 data-number="5.1" class="anchored" data-anchor-id="entrada-do-assaydev-módulos-internos-e-flagimage"><span class="header-section-number">5.1</span> Entrada do AssayDev: módulos internos e <code>FlagImage</code></h3>
-<p>O AssayDev <strong>não usa <code>LoadData</code></strong>. Mantenha os quatro módulos de entrada que já existem no template:</p>
+<p>Copy <code>assaydev.cppipe</code> and <code>analysis.cppipe</code> from <code>workspace/pipelines/$EXP/</code> (you already copied them from <code>templates/</code> when you created the experiment) and open <code>assaydev.cppipe</code> first.</p>
+<section id="assaydev-input-internal-modules-and-flagimage" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="assaydev-input-internal-modules-and-flagimage"><span class="header-section-number">5.1</span> AssayDev input: internal modules and <code>FlagImage</code></h3>
+<p>AssayDev <strong>does not use <code>LoadData</code></strong>. Keep the four input modules already present in the template:</p>
 <ol type="1">
-<li>Em <strong>Images</strong>, arraste a pasta que contém todas as imagens do experimento. Não escolha manualmente apenas um poço ou sítio: a seleção será feita mais adiante pelo <code>FlagImage</code>.</li>
-<li>Em <strong>Metadata</strong>, rode <strong>Update</strong> e confirme que o padrão dos nomes extrai corretamente <code>Plate</code>, <code>Well</code>, <code>Site</code> e <code>Channel</code>. O template já contém as expressões regulares usadas para imagens do Cytation 5.</li>
-<li>Em <strong>NamesAndTypes</strong>, confirme o pareamento dos canais:
+<li>In <strong>Images</strong>, drag in the folder containing all experiment images. Do not manually select only one well or site: <code>FlagImage</code> will perform that selection later.</li>
+<li>In <strong>Metadata</strong>, run <strong>Update</strong> and confirm that the file-name pattern correctly extracts <code>Plate</code>, <code>Well</code>, <code>Site</code>, and <code>Channel</code>. The template already contains the regular expressions used for Cytation 5 images.</li>
+<li>In <strong>NamesAndTypes</strong>, confirm the channel pairing:
 <ul>
-<li>arquivos com <code>GFP</code> → <strong>AOGFP</strong>;</li>
-<li>arquivos com <code>Propidium</code> → <strong>AOPI</strong>.</li>
+<li>files containing <code>GFP</code> → <strong>AOGFP</strong>;</li>
+<li>files containing <code>Propidium</code> → <strong>AOPI</strong>.</li>
 </ul></li>
-<li>Em <strong>Groups</strong>, mantenha a configuração do template sem agrupamento adicional.</li>
-<li>No primeiro <strong>FlagImage</strong>, use a medida <code>Metadata_Site</code> para manter somente o sítio escolhido em todos os poços. Para selecionar o sítio <code>N</code>, use como limites <code>N − 0,5</code> e <code>N + 0,5</code>; por exemplo, para o sítio <code>10</code>, mínimo <code>9,5</code> e máximo <code>10,5</code>. Mantenha <strong>Skip image set if flagged?</strong> como <code>Yes</code>.</li>
+<li>In <strong>Groups</strong>, keep the template setting with no additional grouping.</li>
+<li>In the first <strong>FlagImage</strong>, use the <code>Metadata_Site</code> measurement to retain only the chosen site from every well. To select site <code>N</code>, set the limits to <code>N − 0.5</code> and <code>N + 0.5</code>; for example, for site <code>10</code>, use a minimum of <code>9.5</code> and maximum of <code>10.5</code>. Keep <strong>Skip image set if flagged?</strong> set to <code>Yes</code>.</li>
 </ol>
-<p>Rode <strong>Update</strong> e confirme que os conjuntos de imagens contêm <code>AOGFP</code>, <code>AOPI</code>, <code>Metadata_Well</code>, <code>Metadata_Site</code> e <code>Metadata_Plate</code>. Em seguida, use <strong>Start Test Mode</strong> para verificar que o <code>FlagImage</code> deixa passar apenas o sítio escolhido de cada poço.</p>
+<p>Run <strong>Update</strong> and confirm that the image sets contain <code>AOGFP</code>, <code>AOPI</code>, <code>Metadata_Well</code>, <code>Metadata_Site</code>, and <code>Metadata_Plate</code>. Then use <strong>Start Test Mode</strong> to verify that <code>FlagImage</code> allows only the selected site from each well to proceed.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Preserve o pipeline do laboratório
+Preserve the lab pipeline
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>No <code>assaydev.cppipe</code>, não substitua <code>Images</code>, <code>Metadata</code>, <code>NamesAndTypes</code> e <code>Groups</code> por <code>LoadData</code>. Não altere expressões regulares, nomes de canais, agrupamentos, módulos, parâmetros de segmentação ou configurações de saída além do que for solicitado explicitamente neste protocolo para o experimento atual. Se algo parecer incompatível, registre o problema e confirme a mudança antes de modificar outras partes do pipeline.</p>
+<p>In <code>assaydev.cppipe</code>, do not replace <code>Images</code>, <code>Metadata</code>, <code>NamesAndTypes</code>, and <code>Groups</code> with <code>LoadData</code>. Do not change regular expressions, channel names, grouping, modules, segmentation parameters, or output settings beyond what this protocol explicitly requests for the current experiment. If something appears incompatible, record the issue and confirm the change before modifying other parts of the pipeline.</p>
 </div>
 </div>
-<p>O arquivo <code>load_data.csv</code> será usado depois, no <code>analysis.cppipe</code>, quando todas as imagens do experimento forem processadas.</p>
+<p>The <code>load_data.csv</code> file is used later in <code>analysis.cppipe</code>, when all experiment images are processed.</p>
 </section>
 </section>
-<section id="assaydev-controle-de-qualidade-da-segmentação" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="assaydev-controle-de-qualidade-da-segmentação"><span class="header-section-number">6</span> AssayDev — controle de qualidade da segmentação</h2>
-<p>O <strong>AssayDev</strong> ajusta os parâmetros de segmentação em <strong>um único site por poço</strong>, antes de rodar o experimento inteiro. O objetivo é uma segmentação <em>razoável e consistente</em> — não perfeita. Erros ocasionais e isolados (ex.: uma “célula gigante” por baixo sinal citoplasmático) não são preocupantes e podem ser filtrados depois; <strong>erros sistemáticos</strong>, que se repetem com o mesmo padrão, são o que realmente merece atenção, porque introduzem viés.</p>
+<section id="assaydev-segmentation-quality-control" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="assaydev-segmentation-quality-control"><span class="header-section-number">6</span> AssayDev — segmentation quality control</h2>
+<p><strong>AssayDev</strong> tunes segmentation parameters on a <strong>single site per well</strong>, before running the whole experiment. The goal is a segmentation that is <em>reasonable and consistent</em> — not perfect. Occasional, isolated errors (e.g. a “giant cell” from a low cytoplasmic signal-to-noise ratio) aren’t a big concern and can be filtered out later; <strong>systematic errors</strong>, which repeat with the same pattern, are what actually deserve attention, because they introduce bias.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Mantenha núcleos/células que tocam a borda da imagem
+Keep nuclei/cells that touch the image border
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Excluir objetos na borda costuma fazer com que células vizinhas “adotem” esses núcleos como parte do próprio citoplasma, distorcendo o resultado. É mais seguro manter e filtrar depois com <code>FilterObjects</code>, se necessário.</p>
+<p>Excluding border objects tends to make neighboring cells “claim” those nuclei as part of their own cytoplasm, distorting the result. It’s safer to keep them and filter afterward with <code>FilterObjects</code> if needed.</p>
 </div>
 </div>
-<p>No pipeline <code>assaydev.cppipe</code>, os módulos principais (já configurados no template, mas revise cada um) são:</p>
+<p>In <code>assaydev.cppipe</code>, the main modules (already configured in the template, but review each one) are:</p>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -3667,57 +3662,56 @@ Mantenha núcleos/células que tocam a borda da imagem
 </colgroup>
 <thead>
 <tr class="header">
-<th>Módulo</th>
-<th>Função</th>
+<th>Module</th>
+<th>Function</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>FlagImage</code></td>
-<td>seleciona 1 site por poço (metadado <code>Site</code>, faixa min/máx do site desejado)</td>
+<td>selects 1 site per well (<code>Site</code> metadata, min/max range for the desired site)</td>
 </tr>
 <tr class="even">
 <td><code>RunCellpose</code></td>
-<td>segmenta os núcleos a partir de <code>AOGFP</code>, usando um modelo pré-treinado → objeto <code>NucleiCP</code></td>
+<td>segments nuclei from <code>AOGFP</code>, using a pretrained model → <code>NucleiCP</code> object</td>
 </tr>
 <tr class="odd">
 <td><code>FlagImage</code> (2)</td>
-<td>descarta imagens com menos de 3 núcleos (campo pouco representativo)</td>
+<td>discards images with fewer than 3 nuclei (unrepresentative field)</td>
 </tr>
 <tr class="even">
 <td><code>Smooth</code></td>
-<td>suaviza a imagem antes da segmentação de célula</td>
+<td>smooths the image before cell segmentation</td>
 </tr>
 <tr class="odd">
 <td><code>IdentifySecondaryObjects</code></td>
-<td>segmenta a célula completa a partir de <code>NucleiCP</code> → objeto <code>Cells</code></td>
+<td>segments the whole cell from <code>NucleiCP</code> → <code>Cells</code> object</td>
 </tr>
 <tr class="even">
 <td><code>IdentifyTertiaryObjects</code></td>
-<td>citoplasma = <code>Cells</code> − <code>NucleiCP</code> → objeto <code>Cytoplasm</code></td>
+<td>cytoplasm = <code>Cells</code> − <code>NucleiCP</code> → <code>Cytoplasm</code> object</td>
 </tr>
 <tr class="odd">
 <td><code>RescaleIntensity</code> + <code>ImageMath</code></td>
-<td>equaliza intensidades de GFP/PI, facilita segmentar nucléolos/vesículas</td>
+<td>equalizes GFP/PI intensities, helps segment nucleoli/vesicles</td>
 </tr>
 <tr class="even">
-<td><code>IdentifyPrimaryObjects</code> (nucléolos, vesículas)</td>
-<td>nucléolos dentro do núcleo; vesículas no citoplasma, canal PI</td>
+<td><code>IdentifyPrimaryObjects</code> (nucleoli, vesicles)</td>
+<td>nucleoli inside the nucleus; vesicles in the cytoplasm, PI channel</td>
 </tr>
 <tr class="odd">
 <td><code>OverlayOutlines</code> + <code>SaveImages</code></td>
-<td>salva as imagens de QC (contornos + montagens)</td>
+<td>saves QC images (outlines + montages)</td>
 </tr>
 </tbody>
 </table>
-<p>Rodando:</p>
+<p>Running it:</p>
 <ol type="1">
-<li>Limpe as imagens que estavam carregadas no pipeline e adicione as do experimento atual.</li>
-<li>Rode <strong>Update</strong> no módulo <code>Metadata</code> e confirme que <code>Plate</code>, <code>Well</code>, <code>Site</code> e <code>Channel</code> foram extraídos corretamente.</li>
-<li>Rode <strong>Start Test Mode</strong> e revise os módulos um a um.</li>
-<li>No módulo <code>RunCellpose</code>, selecione <strong>Python</strong> na opção <strong>Run Cellpose in Docker…</strong>. Se houver um modelo treinado para a sua linhagem celular, selecione o arquivo em <code>workspace/segmentation/cellpose/model/</code>. Para experimentos com Huh7, use o modelo Huh7 disponibilizado pelo laboratório.</li>
-<li>Rode o pipeline completo (<code>assaydev.cppipe</code>, ainda só 1 site/poço).</li>
-<li>Avalie a pasta de saída — se a segmentação estiver <em>good enough</em>, mova as imagens de QC para <code>workspace/assaydev/$EXP/outlines_qc/</code>.</li>
+<li>Clear whatever images were loaded in the pipeline and add this experiment’s.</li>
+<li>Run <strong>Update</strong> on the <code>Metadata</code> module and confirm that <code>Plate</code>, <code>Well</code>, <code>Site</code>, and <code>Channel</code> were extracted correctly.</li>
+<li>Run <strong>Start Test Mode</strong> and review each module.</li>
+<li>Run the full pipeline (<code>assaydev.cppipe</code>, still just 1 site/well).</li>
+<li>Evaluate the output folder — if segmentation is <em>good enough</em>, move the QC images to <code>workspace/assaydev/$EXP/outlines_qc/</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -3725,29 +3719,29 @@ Mantenha núcleos/células que tocam a borda da imagem
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Checklist de AssayDev
+AssayDev checklist
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul class="task-list">
-<li><label><input type="checkbox">Pasta de imagens carregada no módulo <code>Images</code></label></li>
-<li><label><input type="checkbox"><code>Metadata</code> e <code>NamesAndTypes</code> reconhecendo placas, poços, sítios e canais</label></li>
-<li><label><input type="checkbox">Os quatro módulos de entrada originais foram preservados; <code>LoadData</code> não foi adicionado ao AssayDev</label></li>
-<li><label><input type="checkbox"><code>FlagImage</code> filtrando exatamente 1 site por poço</label></li>
-<li><label><input type="checkbox">Segmentação de núcleo/célula/citoplasma/nucléolo/vesícula ajustada</label></li>
-<li><label><input type="checkbox">QC via <code>SaveImages</code> funcionando (montagens + <em>outlines</em>)</label></li>
+<li><label><input type="checkbox">Image folder loaded in the <code>Images</code> module</label></li>
+<li><label><input type="checkbox"><code>Metadata</code> and <code>NamesAndTypes</code> recognize plates, wells, sites, and channels</label></li>
+<li><label><input type="checkbox">The four original input modules were preserved; <code>LoadData</code> was not added to AssayDev</label></li>
+<li><label><input type="checkbox"><code>FlagImage</code> filtering exactly 1 site per well</label></li>
+<li><label><input type="checkbox">Nucleus/cell/cytoplasm/nucleolus/vesicle segmentation tuned</label></li>
+<li><label><input type="checkbox">QC via <code>SaveImages</code> working (montages + outlines)</label></li>
 </ul>
 </div>
 </div>
 </section>
-<section id="analysis-extração-de-features-em-toda-a-placa" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="analysis-extração-de-features-em-toda-a-placa"><span class="header-section-number">7</span> Analysis — extração de features em toda a placa</h2>
-<p>Com a segmentação validada no AssayDev, é hora de rodar a análise completa. <strong>O objetivo não é um pipeline “perfeito”</strong> — um pipeline perfeito para uma imagem específica está provavelmente overfitado e vai falhar em outras.</p>
+<section id="analysis-feature-extraction-across-the-whole-plate" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="analysis-feature-extraction-across-the-whole-plate"><span class="header-section-number">7</span> Analysis — feature extraction across the whole plate</h2>
+<p>With segmentation validated in AssayDev, it’s time to run the full analysis. <strong>The goal is not a “perfect” pipeline</strong> — a pipeline perfected for one specific image is likely overfit and will fail to generalize to others.</p>
 <ol type="1">
-<li>Abra <code>analysis.cppipe</code> (o pipeline base, já com <code>LoadData</code> configurado) em uma segunda janela do CellProfiler, mantendo <code>assaydev.cppipe</code> aberto como referência.</li>
-<li>Arraste os módulos de segmentação do <code>assaydev.cppipe</code> para o <code>analysis.cppipe</code>, logo <strong>depois do <code>LoadData</code></strong>: <code>RunCellpose</code>, <code>Smooth</code>, <code>IdentifySecondaryObjects</code>, <code>IdentifyTertiaryObjects</code>, <code>RescaleIntensity</code>, <code>ImageMath</code>, <code>EnhanceOrSuppressFeatures</code>, <code>MaskImage</code>, <code>IdentifyPrimaryObjects</code>. Você <strong>não</strong> precisa do <code>FlagImage</code> de 1-site-por-poço — agora queremos todas as imagens.</li>
-<li>Confirme que o <code>LoadData</code> do <code>analysis.cppipe</code> aponta para o mesmo <code>load_data.csv</code> deste experimento.</li>
-<li>Garanta que as medidas (<code>ExportToSpreadsheet</code> / módulos <code>Measure*</code>) estão sendo feitas sobre as imagens <strong>raw</strong> (<code>AOGFP</code>, <code>AOPI</code>), não sobre imagens intermediárias criadas só para ajudar a segmentação.</li>
+<li>Open <code>analysis.cppipe</code> (the base pipeline, already with <code>LoadData</code> configured) in a second CellProfiler window, keeping <code>assaydev.cppipe</code> open as a reference.</li>
+<li>Drag the segmentation modules from <code>assaydev.cppipe</code> into <code>analysis.cppipe</code>, right <strong>after <code>LoadData</code></strong>: <code>RunCellpose</code>, <code>Smooth</code>, <code>IdentifySecondaryObjects</code>, <code>IdentifyTertiaryObjects</code>, <code>RescaleIntensity</code>, <code>ImageMath</code>, <code>EnhanceOrSuppressFeatures</code>, <code>MaskImage</code>, <code>IdentifyPrimaryObjects</code>. You <strong>don’t</strong> need the 1-site-per-well <code>FlagImage</code> — now you want every image.</li>
+<li>Confirm <code>analysis.cppipe</code>’s <code>LoadData</code> points to this experiment’s same <code>load_data.csv</code>.</li>
+<li>Make sure measurements (<code>ExportToSpreadsheet</code> / <code>Measure*</code> modules) are being taken on the <strong>raw</strong> images (<code>AOGFP</code>, <code>AOPI</code>), not on intermediate images created only to help segmentation.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -3755,68 +3749,68 @@ Checklist de AssayDev
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Rastreando o fluxo de um objeto
+Tracing an object’s flow
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Clique com o botão direito em um módulo de análise e escolha <strong>Trace inputs/outputs</strong>. Isso mostra de onde vem cada dado e onde ele é usado — útil para confirmar que nada ficou desconectado ao copiar módulos entre pipelines.</p>
+<p>Right-click an analysis module and choose <strong>Trace inputs/outputs</strong>. It shows where each piece of data comes from and where it’s used — useful for confirming nothing got disconnected while copying modules between pipelines.</p>
 </div>
 </div>
-<p>Configure o CellProfiler para salvar a saída como um <strong>banco SQLite</strong> (ou CSVs, se preferir) dentro de <code>workspace/backend/$EXP/</code>. Ative em <code>File &gt; Preferences</code> a opção “Save pipeline and/or file list in addition to project” = <code>Pipeline</code>, para não depender de salvar manualmente.</p>
-<p>Ao terminar de rodar, você deve ter em <code>workspace/backend/$EXP/</code> um banco <code>.sqlite</code> (ou um conjunto de <code>.csv</code>) contendo, para cada célula segmentada, centenas de <em>features</em> de forma, intensidade e textura, organizadas por três <em>compartimentos</em>:</p>
+<p>Configure CellProfiler to save output as a <strong>SQLite database</strong> (or CSVs, if you prefer) inside <code>workspace/backend/$EXP/</code>. Enable, under <code>File &gt; Preferences</code>, the “Save pipeline and/or file list in addition to project” option = <code>Pipeline</code>, so you don’t have to remember to save manually.</p>
+<p>Once it finishes running, you should have, in <code>workspace/backend/$EXP/</code>, a <code>.sqlite</code> database (or a set of <code>.csv</code> files) containing, for every segmented cell, hundreds of shape, intensity, and texture features, organized by three <em>compartments</em>:</p>
 <table class="table">
 <thead>
 <tr class="header">
-<th>Objeto</th>
-<th>Descrição</th>
+<th>Object</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>Cells</code></td>
-<td>célula completa</td>
+<td>the whole cell</td>
 </tr>
 <tr class="even">
 <td><code>Cytoplasm</code></td>
-<td>região entre núcleo e contorno celular</td>
+<td>the region between nucleus and cell boundary</td>
 </tr>
 <tr class="odd">
 <td><code>Nuclei</code></td>
-<td>núcleo</td>
+<td>the nucleus</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="do-cellprofiler-ao-pipeline-de-análise" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="do-cellprofiler-ao-pipeline-de-análise"><span class="header-section-number">8</span> Do CellProfiler ao pipeline de análise</h2>
-<p>Comece pelo notebook <code>00_convert_to_parquet.py</code>. O CytoTable junta as tabelas de imagem, células, citoplasma e núcleos e grava um Parquet por execução do CellProfiler, com uma linha por célula, em <code>workspace/analysis/$EXP/outputs/parquet/</code>.</p>
-<p>O conversor procura bancos SQLite em <code>workspace/backend/$EXP/</code> e nas subpastas. Se não encontrar nenhum, procura pastas com os CSVs do CellProfiler. O ID da placa vem do caminho relativo à pasta do experimento, com os componentes unidos por <code>_</code> e sem a extensão do banco. Depois da conversão, os notebooks usam o <code>barcode_platemap.csv</code> para associar o ID ao layout e anotar os poços.</p>
+<section id="from-cellprofiler-to-the-analysis-pipeline" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="from-cellprofiler-to-the-analysis-pipeline"><span class="header-section-number">8</span> From CellProfiler to the analysis pipeline</h2>
+<p>Start with <code>00_convert_to_parquet.py</code>. CytoTable joins the image, cell, cytoplasm, and nucleus tables and writes one Parquet file per CellProfiler run, with one row per cell, to <code>workspace/analysis/$EXP/outputs/parquet/</code>.</p>
+<p>The converter searches for SQLite databases in <code>workspace/backend/$EXP/</code> and its subfolders. If it finds none, it looks for folders with CellProfiler CSVs. The plate ID comes from the path relative to the experiment folder, with path components joined by <code>_</code> and the database extension removed. After conversion, the notebooks use <code>barcode_platemap.csv</code> to map the ID to its layout and annotate wells.</p>
 </section>
-<section id="ambiente-pixi-e-notebooks-marimo" class="level2" data-number="9">
-<h2 data-number="9" class="anchored" data-anchor-id="ambiente-pixi-e-notebooks-marimo"><span class="header-section-number">9</span> Ambiente Pixi e notebooks marimo</h2>
-<p>Os notebooks de análise <strong>não são Jupyter</strong> — são notebooks <a href="https://marimo.io/">marimo</a>: arquivos <code>.py</code> puros (<code>app = marimo.App()</code>), reativos, sem estado de célula escondido.</p>
-<p>Editar um notebook (abre o editor reativo no navegador):</p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run marimo edit workspace/analysis/<span class="va">$EXP</span>/analysis/00_convert_to_parquet.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Os widgets no topo de cada notebook (seletor de experimento, limiares, checkboxes) são elementos <code>mo.ui</code> — mudar um deles re-executa automaticamente todas as células que dependem dele.</p>
-<p>Rodar um notebook sem interface (determinístico, cada <code>mo.ui</code> cai no seu valor padrão — é o que se usa para “só rodar o pipeline inteiro” ou em CI):</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/00_convert_to_parquet.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="pixi-environment-and-marimo-notebooks" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="pixi-environment-and-marimo-notebooks"><span class="header-section-number">9</span> Pixi environment and marimo notebooks</h2>
+<p>The analysis notebooks are <strong>not Jupyter</strong> — they’re <a href="https://marimo.io/">marimo</a> notebooks: plain reactive <code>.py</code> files (<code>app = marimo.App()</code>), with no hidden cell state.</p>
+<p>Edit a notebook (opens the reactive editor in your browser):</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run marimo edit workspace/analysis/<span class="va">$EXP</span>/analysis/00_convert_to_parquet.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The widgets at the top of each notebook (experiment picker, thresholds, checkboxes) are <code>mo.ui</code> elements — changing one automatically re-runs every cell that depends on it.</p>
+<p>Run a notebook headlessly (deterministic, every <code>mo.ui</code> falls back to its default value — this is what you’d use for “just run the whole pipeline” or in CI):</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 workspace/analysis/<span class="va">$EXP</span>/analysis/00_convert_to_parquet.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Um detalhe de nomenclatura do marimo
+A marimo naming detail
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Uma variável cujo nome comece com <code>_</code> é privada à célula onde foi criada. Se você editar um notebook e precisar que uma variável seja lida por outra célula, o nome <strong>não pode</strong> começar com <code>_</code> — senão <code>marimo check --fix</code> a remove silenciosamente das exportações da célula.</p>
+<p>A variable name starting with <code>_</code> is private to the cell where it was created. If you edit a notebook and need a variable to be read by a different cell, the name <strong>must not</strong> start with <code>_</code> — otherwise <code>marimo check --fix</code> silently drops it from that cell’s exports.</p>
 </div>
 </div>
 </section>
-<section id="percorrendo-o-pipeline-nb01-nb07" class="level2" data-number="10">
-<h2 data-number="10" class="anchored" data-anchor-id="percorrendo-o-pipeline-nb01-nb07"><span class="header-section-number">10</span> Ordem de execução dos notebooks</h2>
-<p>Execute o notebook 04 antes do 02. A agregação depende dos perfis consolidados pelo 04.</p>
+<section id="walking-through-the-pipeline-nb01-nb07" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="walking-through-the-pipeline-nb01-nb07"><span class="header-section-number">10</span> Notebook execution order</h2>
+<p>Run notebook 04 before 02. Aggregation uses the consolidated profiles from notebook 04.</p>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -3825,45 +3819,45 @@ Um detalhe de nomenclatura do marimo
 <thead>
 <tr class="header">
 <th>Notebook</th>
-<th>O que faz</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>00_convert_to_parquet.py</code></td>
-<td>Converte a saída do CellProfiler em Parquet por execução.</td>
+<td>Converts CellProfiler output to one Parquet file per run.</td>
 </tr>
 <tr class="even">
 <td><code>01_data_qc.py</code></td>
-<td>Avalia a qualidade das imagens por sítio e da segmentação por célula. Registra os resultados de QC.</td>
+<td>Evaluates image quality by site and segmentation quality by cell. Records QC results.</td>
 </tr>
 <tr class="odd">
 <td><code>04_samples_retrieval.py</code></td>
-<td>Consolida os Parquets, aplica o QC e gera <code>single_cell_profiles_qc.parquet</code>.</td>
+<td>Consolidates the Parquet files, applies QC, and writes <code>single_cell_profiles_qc.parquet</code>.</td>
 </tr>
 <tr class="even">
 <td><code>02_aggregate_normalize_featureselect.py</code></td>
-<td>Anota os poços com o layout, agrega e normaliza os perfis, seleciona features e grava <code>per_well_features_selected.parquet</code> e <code>single_cell_ready.parquet</code>.</td>
+<td>Annotates wells with the layout, aggregates and normalizes profiles, selects features, and writes <code>per_well_features_selected.parquet</code> and <code>single_cell_ready.parquet</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>03_quality_metrics.py</code></td>
-<td>Lê os perfis por poço, calcula as métricas de qualidade e gera a decisão Go/No-Go.</td>
+<td>Reads per-well profiles, computes quality metrics, and produces the Go/No-Go decision.</td>
 </tr>
 <tr class="even">
 <td><code>05_phenotypic_profiling.py</code></td>
-<td>Lê os perfis por poço para análises como PCA, UMAP e LDA.</td>
+<td>Reads per-well profiles for analyses such as PCA, UMAP, and LDA.</td>
 </tr>
 <tr class="odd">
 <td><code>06_phenotypic_fingerprints.py</code></td>
-<td>Lê os perfis por poço para gerar fingerprints fenotípicos por classe de feature.</td>
+<td>Reads per-well profiles to generate phenotypic fingerprints by feature class.</td>
 </tr>
 <tr class="even">
 <td><code>07_single_cell_analysis.py</code></td>
-<td>Usa <code>single_cell_ready.parquet</code> para a análise de célula única e consulta o relatório de Go/No-Go.</td>
+<td>Uses <code>single_cell_ready.parquet</code> for single-cell analysis and checks the Go/No-Go report.</td>
 </tr>
 </tbody>
 </table>
-<p>Revise os widgets e as saídas de cada notebook antes de seguir.</p>
+<p>Review each notebook’s widgets and outputs before moving on.</p>
 <div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="va">notebooks</span><span class="op">=</span><span class="st">&quot;workspace/analysis/</span><span class="va">$EXP</span><span class="st">/analysis&quot;</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/00_convert_to_parquet.py&quot;</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/01_data_qc.py&quot;</span></span>
@@ -3872,135 +3866,115 @@ Um detalhe de nomenclatura do marimo
 <span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/03_quality_metrics.py&quot;</span></span>
 <span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/05_phenotypic_profiling.py&quot;</span></span>
 <span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/06_phenotypic_fingerprints.py&quot;</span></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/07_single_cell_analysis.py&quot;</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Todos os notebooks importam de um único pacote Python compartilhado, <code>hca_pipeline</code> (<code>workspace/hca_pipeline/</code>) — é ele quem sabe ler <code>experiment_config.json</code>, aplicar a normalização, calcular as métricas de qualidade, etc. Você não precisa editar esse pacote para rodar o pipeline em um experimento novo; ele é escrito para ser agnóstico ao experimento.</p>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run python3 <span class="st">&quot;</span><span class="va">$notebooks</span><span class="st">/07_single_cell_analysis.py&quot;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Every notebook imports from one shared Python package, <code>hca_pipeline</code> (<code>workspace/hca_pipeline/</code>) — it’s what knows how to read <code>experiment_config.json</code>, apply normalization, compute quality metrics, and so on. You don’t need to edit that package to run the pipeline on a new experiment; it’s written to be dataset-agnostic.</p>
 </section>
-<section id="métricas-de-qualidade-e-a-decisão-gono-go" class="level2" data-number="11">
-<h2 data-number="11" class="anchored" data-anchor-id="métricas-de-qualidade-e-a-decisão-gono-go"><span class="header-section-number">11</span> Métricas de qualidade e a decisão Go/No-Go</h2>
-<p>O <strong>NB03 é o portão de qualidade</strong> do pipeline. Ele resume três métricas clássicas de <em>image-based profiling</em>:</p>
+<section id="quality-metrics-and-the-gono-go-decision" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="quality-metrics-and-the-gono-go-decision"><span class="header-section-number">11</span> Quality metrics and the Go/No-Go decision</h2>
+<p><strong>NB03 is the pipeline's quality gate.</strong> The decision rests on mean average precision (<strong>mAP</strong>): does a well find its own replicates before it finds negative controls? A <strong>condition</strong> (one treatment at one dose) is <strong>active</strong> when its q-value, the p-value corrected for testing many conditions, is below 0.05.</p>
 <table class="table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
 <thead>
-<tr class="header">
-<th>Métrica</th>
-<th>Pergunta que responde</th>
-<th>Faixa</th>
-<th>Bom sinal</th>
-<th>Referência</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>PR (<em>Percent Replicating</em>)</td>
-<td>Que fração dos tratamentos replica acima do nulo?</td>
-<td>0–1</td>
-<td>&gt; 0.25</td>
-<td>Caicedo et al. 2020</td>
-</tr>
-<tr class="even">
-<td>PM (<em>Percent Matching</em>)</td>
-<td>Que fração dos perfis casa com o mesmo tratamento?</td>
-<td>0–1</td>
-<td>&gt; 0.50</td>
-<td>Caicedo et al. 2020</td>
-</tr>
-<tr class="odd">
-<td>mAP (<em>Mean Average Precision</em>)</td>
-<td>Quão bem conseguimos recuperar réplicas a partir do <em>ranking</em>?</td>
-<td>0–1</td>
-<td>&gt; 0.50, significativo (FDR)</td>
-<td>Kalinin et al. 2025</td>
-</tr>
-</tbody>
-</table>
-<p>E aplica os critérios de decisão:</p>
-<table class="table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Checagem</th>
+<tr>
+<th>Check</th>
 <th>ID</th>
-<th>Crítica?</th>
-<th>Condição de aprovação</th>
+<th>Critical?</th>
+<th>Pass condition</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>Validação de controles</td>
-<td>SC-19</td>
-<td>Sim</td>
-<td>PR do negcon ≤ 0.10 <strong>e</strong> PR do poscon &gt; 0.50</td>
+<tr>
+<td>Profiles are ready</td>
+<td>SC-18</td>
+<td>Yes</td>
+<td>one finite profile per well, with complete treatment and control labels</td>
 </tr>
-<tr class="even">
-<td>Fração de PR</td>
-<td>PR-25%</td>
-<td>Sim</td>
-<td>≥ 25% dos tratamentos passam PR por placa</td>
-</tr>
-<tr class="odd">
-<td>Efeito de <em>batch</em></td>
-<td>SC-20</td>
-<td>Não</td>
-<td>queda de PR entre placas &lt; 30% (só quando relevante)</td>
-</tr>
-<tr class="even">
-<td>Dose-resposta</td>
-<td>SC-21</td>
-<td>Não</td>
-<td>dose-resposta monotônica para tratamentos multi-dose (pulado se não houver eixo de dose)</td>
-</tr>
-<tr class="odd">
-<td>Detectabilidade do fenótipo</td>
+<tr>
+<td>A phenotype can be detected</td>
 <td>SC-22</td>
-<td>Sim</td>
-<td>mAP do poscon &gt; 0.5, todos os tratamentos mostram fenótipo</td>
+<td>Yes</td>
+<td>every positive control is active at one dose or more, <strong>and</strong> a fake treatment made of negative-control wells is not active</td>
+</tr>
+<tr>
+<td>Active conditions reproduce across plates</td>
+<td>SC-20</td>
+<td>No</td>
+<td>replicates on <strong>other</strong> plates rank above the negative controls (q below 0.05)</td>
+</tr>
+<tr>
+<td>Effect rises with dose</td>
+<td>SC-21</td>
+<td>No</td>
+<td>the highest dose is active and Spearman ρ is 0.5 or more (needs 3 or more doses)</td>
+</tr>
+<tr>
+<td>Controls behave on each plate</td>
+<td>SC-19</td>
+<td>No</td>
+<td>median replicate correlation: negcon ≤ 0.10 <strong>and</strong> poscon &gt; 0.50</td>
+</tr>
+<tr>
+<td>Enough treatments replicate</td>
+<td>PR-25%</td>
+<td>No</td>
+<td>≥ 25% of treatments pass Percent Replicating (PR) on every plate</td>
 </tr>
 </tbody>
 </table>
-<p><code>NB07</code> lê o relatório de Go/No-Go do NB03 e avisa se o experimento recebeu <strong>No-Go</strong> — vale revisar esse aviso antes de interpretar qualquer resultado de célula única.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Decision</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NO-GO</strong></td>
+<td>a critical check fails <strong>or cannot be tested</strong></td>
+</tr>
+<tr>
+<td><strong>GO WITH CAUTION</strong></td>
+<td>all critical checks pass and at least one other check warns</td>
+</tr>
+<tr>
+<td><strong>GO</strong></td>
+<td>all critical checks pass and nothing warns</td>
+</tr>
+</tbody>
+</table>
+<p>Percent Matching (PM) is reported but does not enter the decision. NB05, NB06, and NB07 read NB03's results and, by default, interpret only the active conditions. Run NB03 again after every run of NB02. Every metric is explained in the <a href="https://labnanocell.github.io/curso-hci/en/40-tutorials/lcp_pipeline/lcp_pipeline.html?lang=en-US#/quality">pipeline documentation</a>.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Se o resultado for No-Go
+If the result is No-Go
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Um No-Go não significa necessariamente um experimento perdido: normalmente aponta para algo específico — controles mal separados, efeito de placa dominando o sinal, ou concentração/tempo fora da faixa detectável. Volte ao relatório do NB03 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.</p>
+<p>A No-Go doesn't necessarily mean a lost experiment. It points at something specific: a positive control without a detectable effect, negative controls that differ from each other, incomplete labels, or too few control wells to test. Go back to NB03's report before deciding whether the experiment needs repeating or the analysis just needs adjusting.</p>
 </div>
 </div>
 </section>
-<section id="checklist-final" class="level2" data-number="12">
-<h2 data-number="12" class="anchored" data-anchor-id="checklist-final"><span class="header-section-number">12</span> Checklist final</h2>
+<section id="final-checklist" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="final-checklist"><span class="header-section-number">12</span> Final checklist</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Projeto criado com <code>cookiecutter-lcp</code>, <code>pixi install</code> + <code>pixi run check</code> passando</label></li>
-<li><label><input type="checkbox"><code>EXPERIMENT_ID</code> definido e pastas criadas a partir de <code>templates/</code></label></li>
-<li><label><input type="checkbox">Metadados prontos: <code>barcode_platemap.csv</code> + <code>platemap/</code> preenchidos</label></li>
-<li><label><input type="checkbox">AssayDev revisado e QC salvo em <code>workspace/assaydev/$EXP/outlines_qc/</code></label></li>
-<li><label><input type="checkbox">Analysis rodado, dados em <code>workspace/backend/$EXP/</code></label></li>
-<li><label><input type="checkbox">Notebooks executados na ordem acima, revisando os widgets de cada um</label></li>
-<li><label><input type="checkbox">Relatório de Go/No-Go do NB03 lido e entendido</label></li>
+<li><label><input type="checkbox">Project created with <code>cookiecutter-lcp</code>, <code>pixi install</code> + <code>pixi run check</code> passing</label></li>
+<li><label><input type="checkbox"><code>EXPERIMENT_ID</code> defined and folders created from <code>templates/</code></label></li>
+<li><label><input type="checkbox">Metadata ready: <code>barcode_platemap.csv</code> + <code>platemap/</code> filled in</label></li>
+<li><label><input type="checkbox">AssayDev reviewed and QC saved to <code>workspace/assaydev/$EXP/outlines_qc/</code></label></li>
+<li><label><input type="checkbox">Analysis run, data in <code>workspace/backend/$EXP/</code></label></li>
+<li><label><input type="checkbox">Notebooks run in the order above, reviewing each notebook’s widgets</label></li>
+<li><label><input type="checkbox">NB03’s Go/No-Go report read and understood</label></li>
 </ul>
 </section>
-<section id="para-saber-mais" class="level2" data-number="13">
-<h2 data-number="13" class="anchored" data-anchor-id="para-saber-mais"><span class="header-section-number">13</span> Para saber mais</h2>
+<section id="where-to-go-from-here" class="level2" data-number="13">
+<h2 data-number="13" class="anchored" data-anchor-id="where-to-go-from-here"><span class="header-section-number">13</span> Where to go from here</h2>
 <ul>
-<li>Já tem um <code>per_well_features_selected.parquet</code> pronto (de outro pipeline) e quer pular direto para a etapa de métricas (NB03)? Veja o tutorial de bônus <em>Iniciando a análise a partir de per_well_features_selected.parquet</em>.</li>
-<li>Curiosidade sobre extensões futuras do framework de mAP (diagnóstico de efeito de placa, de <em>batch</em>, de dose) e sobre modos de falha do SHAP em dados de imagem: são notas de pesquisa em desenvolvimento no laboratório, fora do escopo deste tutorial introdutório.</li>
-<li>Referências centrais: Caicedo et al. (2020), <em>Nature Methods</em>, doi:10.1038/s41592-020-0851-3; Kalinin et al. (2025), <em>Nature Communications</em>, doi:10.1038/s41467-025-60306-2; Cimini et al. (2023), <em>Nature Protocols</em>, doi:10.1038/s41596-023-00840-9.</li>
+<li>Already have a <code>per_well_features_selected.parquet</code> ready (from another pipeline) and want to jump straight to quality metrics (NB03)? See the bonus tutorial <em>Starting the analysis from per_well_features_selected.parquet</em>.</li>
+<li>Curious about future extensions of the mAP framework (plate-effect diagnostics, batch diagnostics, dose diagnostics) and about SHAP failure modes on imaging data: these are research notes still in development in the lab, outside the scope of this introductory tutorial.</li>
+<li>Core references: Caicedo et al. (2020), <em>Nature Methods</em>, doi:10.1038/s41592-020-0851-3; Kalinin et al. (2025), <em>Nature Communications</em>, doi:10.1038/s41467-025-60306-2; Cimini et al. (2023), <em>Nature Protocols</em>, doi:10.1038/s41596-023-00840-9.</li>
 </ul>
 </section>
 
@@ -4060,12 +4034,12 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     // flash "checked"
     button.classList.add('code-copy-button-checked');
     var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copiada");
+    button.setAttribute("title", "Copied!");
     let tooltip;
     if (window.bootstrap) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copiada");
+      button.setAttribute("data-bs-title", "Copied!");
       tooltip = new bootstrap.Tooltip(button, 
         { trigger: "manual", 
           customClass: "code-copy-button-tooltip",

@@ -4,3 +4,4 @@
 references/
 .venv/
 site/
+__pycache__/

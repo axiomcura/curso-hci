@@ -141,5 +141,5 @@ O `cookiecutter-lcp` materializa decisões coletivas sobre organização e repro
 
 ### Para aprofundar
 
-- Acompanhe no tutorial as seções [Criando o projeto com o `cookiecutter-lcp`](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#criando-o-projeto-com-o-cookiecutter-lcp) e [Criando um novo experimento](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#criando-um-novo-experimento). Identifique quais arquivos são compartilhados e quais são copiados por experimento.
+- Acompanhe no tutorial as seções [Criando o projeto com o `cookiecutter-lcp`](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#criando-o-projeto-com-o-cookiecutter-lcp) e [Criando um novo experimento](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#criando-um-novo-experimento). Identifique quais arquivos são compartilhados e quais são copiados por experimento.
 - Consulte a aula 01 para revisar a relação entre versionamento, preservação e proveniência.

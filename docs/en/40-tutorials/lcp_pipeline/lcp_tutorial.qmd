@@ -170,7 +170,7 @@ This creates the structure below (with no experiment inside it yet):
 │   │       ├── model/                  # already-trained segmentation models
 │   │       └── training/
 │   ├── analysis/
-│   │   └── templates/                  # marimo notebooks 01->07
+│   │   └── templates/                  # marimo notebooks 00->07
 │   ├── profiles/
 │   ├── backend/
 │   └── models/
@@ -207,22 +207,17 @@ Before installing the environment, open **Visual Studio Installer**, choose **Mo
 Then open **Command Prompt (`cmd.exe`)**, go to the root of the project created by Cookiecutter, and run:
 
 ```bat
-set CMAKE_GENERATOR=Visual Studio 18 2026
-set CMAKE_GENERATOR_TOOLSET=ClangCL
-pixi install
-pixi run python -c "import harmonypy, inmoose; print('harmonypy', harmonypy.__version__); print('inmoose imported')"
+scripts\install_windows.bat
 ```
 
-The two variables explicitly select the Visual Studio generator and the ClangCL compiler for the build. They apply only to the current Command Prompt window. The last command validates both Harmony and `inmoose`; consider the installation complete only when both imports succeed.
+The script finds Visual Studio 2022 or 2026, selects the ClangCL compiler, installs the environment, and then imports Harmony and `inmoose`. Consider the installation complete only when it prints the `harmonypy` version and `inmoose imported`.
 
 ::: {.callout-warning}
 ## Diagnosing common Windows errors
 
-- **`No CMAKE_CXX_COMPILER could be found`** or another compiler-not-found message: confirm that the **Desktop development with C++** workload is installed. Close and reopen Command Prompt after modifying Visual Studio.
-- **`Generator toolset: ClangCL ... not found`** or an error involving `clang-cl`: return to Visual Studio Installer and add the Clang/LLVM component for C++ on Windows. The workload may not include it in every installation.
-- **`Could not create named generator Visual Studio 18 2026`**: CMake did not find that Visual Studio version. Confirm that Visual Studio Build Tools 2026 is installed, then retry in a new Command Prompt window.
-- **The `set` commands had no effect**: the block above uses `cmd.exe` syntax, not PowerShell or Git Bash syntax. Run it in Command Prompt.
-- **`ModuleNotFoundError: harmonypy` or `ModuleNotFoundError: inmoose`**: installation did not finish correctly. From the project root, set both variables again and run `pixi install -v` to expose the failing step; then repeat the validation command.
+- **`vswhere.exe was not found`** or **`no supported Visual Studio C++ Build Tools installation was found`**: install Visual Studio Build Tools 2022 or 2026 with the **Desktop development with C++** workload. Then open a new Command Prompt window.
+- **`ClangCL is not installed in them`**: in Visual Studio Installer, add **C++ Clang Compiler for Windows** and **MSBuild support for LLVM (clang-cl) toolset** to the same installation. The workload may not include them.
+- **`ModuleNotFoundError: harmonypy` or `ModuleNotFoundError: inmoose`**: installation did not finish correctly. Run `scripts\pixi_windows.bat install -v` to see the step that fails, then run `scripts\install_windows.bat` again.
 :::
 
 On other operating systems, install normally:
@@ -232,7 +227,7 @@ pixi install
 pixi run check
 ```
 
-On Windows, after the platform-specific command above finishes successfully, also run `pixi run check`. It executes `scripts/check_environment.py`, which tries to import every required package. If it prints `Environment check passed.`, you're good to go.
+On Windows, after the script above finishes successfully, also run `scripts\pixi_windows.bat run check`. It executes `scripts/check_environment.py`, which tries to import every required package. If it prints `Environment check passed.`, you're good to go.
 
 ## Creating a new experiment
 
@@ -263,9 +258,8 @@ cp workspace/pipelines/templates/* workspace/pipelines/$EXP/
 mkdir -p workspace/assaydev/$EXP/outlines_qc
 mkdir -p workspace/segmentation/cellpose/objects/$EXP
 
-# analysis notebooks — copied from templates/
-mkdir -p workspace/analysis/$EXP/analysis
-cp workspace/analysis/templates/* workspace/analysis/$EXP/analysis/
+# analysis notebooks and their output folders
+pixi run new-experiment $EXP
 
 # heavy outputs (never pushed to GitHub) and profiles
 mkdir -p workspace/backend/$EXP
@@ -574,30 +568,29 @@ Every notebook imports from one shared Python package, `hca_pipeline` (`workspac
 
 ## Quality metrics and the Go/No-Go decision
 
-**NB03 is the pipeline's quality gate.** It summarizes three classic image-based profiling metrics:
-
-| Metric | Question it answers | Range | Good signal | Reference |
-|---|---|---|---|---|
-| PR (Percent Replicating) | What fraction of treatments replicate above null? | 0–1 | > 0.25 | Caicedo et al. 2020 |
-| PM (Percent Matching) | What fraction of profiles match the same treatment? | 0–1 | > 0.50 | Caicedo et al. 2020 |
-| mAP (Mean Average Precision) | How well can we retrieve replicates from the ranking? | 0–1 | > 0.50, FDR-significant | Kalinin et al. 2025 |
-
-And applies the decision criteria:
+**NB03 is the pipeline's quality gate.** The decision rests on mean average precision (**mAP**): does a well find its own replicates before it finds negative controls? A **condition** (one treatment at one dose) is **active** when its q-value, the p-value corrected for testing many conditions, is below 0.05.
 
 | Check | ID | Critical? | Pass condition |
 |---|---|---|---|
-| Control validation | SC-19 | Yes | Negcon PR ≤ 0.10 **and** poscon PR > 0.50 |
-| PR fraction | PR-25% | Yes | ≥ 25% of treatments pass PR per plate |
-| Batch effect | SC-20 | No | < 30% PR drop cross-plate (only when meaningful) |
-| Dose-response | SC-21 | No | monotonic dose-response for multi-dose treatments (skipped if no dose axis) |
-| Phenotype detectability | SC-22 | Yes | poscon mAP > 0.5, all treatments show a phenotype |
+| Profiles are ready | SC-18 | Yes | one finite profile per well, with complete treatment and control labels |
+| A phenotype can be detected | SC-22 | Yes | every positive control is active at one dose or more, **and** a fake treatment made of negative-control wells is not active |
+| Active conditions reproduce across plates | SC-20 | No | replicates on **other** plates rank above the negative controls (q below 0.05) |
+| Effect rises with dose | SC-21 | No | the highest dose is active and Spearman ρ is 0.5 or more (needs 3 or more doses) |
+| Controls behave on each plate | SC-19 | No | median replicate correlation: negcon ≤ 0.10 **and** poscon > 0.50 |
+| Enough treatments replicate | PR-25% | No | ≥ 25% of treatments pass Percent Replicating (PR) on every plate |
 
-`NB07` reads NB03's Go/No-Go report and warns if the experiment received a **No-Go** — worth reviewing that warning before interpreting any single-cell result.
+| Decision | When |
+|---|---|
+| **NO-GO** | a critical check fails **or cannot be tested** |
+| **GO WITH CAUTION** | all critical checks pass and at least one other check warns |
+| **GO** | all critical checks pass and nothing warns |
+
+Percent Matching (PM) is reported but does not enter the decision. NB05, NB06, and NB07 read NB03's results and, by default, interpret only the active conditions. Run NB03 again after every run of NB02. Every metric is explained in the [pipeline documentation](https://labnanocell.github.io/curso-hci/en/40-tutorials/lcp_pipeline/lcp_pipeline.html?lang=en-US#/quality).
 
 ::: {.callout-important}
 ## If the result is No-Go
 
-A No-Go doesn't necessarily mean a lost experiment: it usually points at something specific — poorly separated controls, a plate effect dominating the signal, or a concentration/timepoint outside the detectable range. Go back to NB03's report before deciding whether the experiment needs repeating or the analysis just needs adjusting.
+A No-Go doesn't necessarily mean a lost experiment. It points at something specific: a positive control without a detectable effect, negative controls that differ from each other, incomplete labels, or too few control wells to test. Go back to NB03's report before deciding whether the experiment needs repeating or the analysis just needs adjusting.
 :::
 
 ## Final checklist

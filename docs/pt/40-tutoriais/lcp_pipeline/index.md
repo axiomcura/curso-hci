@@ -17,13 +17,23 @@ O tutorial mostra como:
 - instalar o ambiente Pixi e rodar os notebooks marimo (00 → 01 → 04 → 02 → 03 → 05 → 06 → 07);
 - interpretar as métricas de qualidade (PR, PM, mAP) e a decisão Go/No-Go.
 
-## Acessar o tutorial
+## Documentação do pipeline
 
-<a href="lcp_pipeline.html" target="_blank" rel="noopener" class="md-button md-button--primary">
-  Abrir o tutorial online
+Instalação, preparo dos dados, todos os notebooks em ordem de execução e o significado de cada métrica.
+
+<a href="lcp_pipeline.html?lang=pt-BR" target="_blank" rel="noopener" class="md-button md-button--primary">
+  Abrir a documentação do pipeline
 </a>
 
-<a href="lcp_pipeline.pdf" target="_blank" rel="noopener" class="md-button md-button--primary">
+## Tutorial do CellProfiler
+
+As etapas anteriores aos notebooks: Load Data Generator, Layout Generator, AssayDev e Analysis.
+
+<a href="lcp_tutorial.html" target="_blank" rel="noopener" class="md-button md-button--primary">
+  Abrir o tutorial do CellProfiler
+</a>
+
+<a href="lcp_tutorial.pdf" target="_blank" rel="noopener" class="md-button md-button--primary">
   Baixar o PDF
 </a>
 
@@ -34,4 +44,4 @@ O tutorial mostra como:
 
 ## Arquivo-fonte
 
-- [Arquivo Markdown/Quarto do tutorial](lcp_pipeline.qmd)
+- [Arquivo Markdown/Quarto do tutorial](lcp_tutorial.qmd)

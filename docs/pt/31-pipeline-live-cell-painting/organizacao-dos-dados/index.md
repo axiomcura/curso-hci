@@ -148,5 +148,5 @@ Em HCI/HCA, centenas de imagens podem produzir milhões de medidas. A organizaç
 
 ### Para aprofundar
 
-- Consulte no tutorial prático a [visão geral do fluxo](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#visão-geral-do-fluxo) e observe como cada produto é encaminhado à etapa seguinte.
+- Consulte no tutorial prático a [visão geral do fluxo](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#visão-geral-do-fluxo) e observe como cada produto é encaminhado à etapa seguinte.
 - Explore os princípios FAIR e reflita sobre como encontrabilidade, acessibilidade, interoperabilidade e reutilização se aplicam às imagens e aos metadados do seu projeto.

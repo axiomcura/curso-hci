@@ -18,15 +18,26 @@ Ao final deste módulo, a pessoa será capaz de:
 - compreender como o CellProfiler constrói conjuntos de imagens a partir de `load_data.csv`;
 - avaliar a segmentação no AssayDev com atenção a erros ocasionais e sistemáticos;
 - distinguir objetos segmentados, features calculadas e perfis fenotípicos;
-- explicar como NB01 e NB02 transformam tabelas do CellProfiler em perfis comparáveis;
-- reconhecer o papel dos notebooks NB03–NB07 e as diferenças entre análises por poço, de célula única e opcionais;
+- explicar como os notebooks `00`, `04` e `02` transformam tabelas do CellProfiler em perfis comparáveis;
+- reconhecer o papel dos notebooks `03`, `05`, `06` e `07` e a diferença entre análises por poço e de célula única;
 - separar medição, cálculo, resultado e interpretação biológica.
 
 ## Visão geral do pipeline
 
-![Visão geral dos notebooks marimo NB01 a NB07 no pipeline de Live Cell Painting](../../assets/img/lcp-pipeline/08_visao_geral_notebooks_nb01_nb07.webp)
+Os notebooks são executados na ordem abaixo. O número no nome do arquivo **não** é a ordem de execução.
 
-*O NB01 consolida os compartimentos; o NB02 prepara os perfis; NB03–NB05 exploram e avaliam os perfis por poço; o NB06 preserva a análise de célula única; e o NB07 oferece uma análise opcional do eixo de recuperação.*
+| Etapa | Notebook | O que faz |
+|---|---|---|
+| 1. Conversão | `00_convert_to_parquet.py` | une as tabelas do CellProfiler, com uma linha por célula |
+| 2. Controle de qualidade | `01_data_qc.py` | marca imagens e células com problemas técnicos |
+| 3. Reunião das amostras | `04_samples_retrieval.py` | reúne as placas e aplica os rótulos de qualidade |
+| 4. Perfis por poço | `02_aggregate_normalize_featureselect.py` | anota, agrega, normaliza e seleciona features |
+| 5. Avaliação de qualidade | `03_quality_metrics.py` | decide se o experimento é confiável (Go/No-Go) |
+| 6. Perfilamento fenotípico | `05_phenotypic_profiling.py` | compara tratamentos (PCA, UMAP, LDA) |
+| 7. Assinaturas fenotípicas | `06_phenotypic_fingerprints.py` | mostra quais partes da célula mudaram |
+| 8. Célula única | `07_single_cell_analysis.py` | investiga diferenças entre células de um mesmo tratamento |
+
+Cada etapa e cada métrica são explicadas na [documentação do pipeline](../40-tutoriais/lcp_pipeline/index.md).
 
 ## Estrutura do módulo
 

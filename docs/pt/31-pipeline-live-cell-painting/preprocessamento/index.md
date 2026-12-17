@@ -26,11 +26,11 @@ tabelas por compartimento
     → perfis analisáveis
 ```
 
-No pipeline atual, essas operações são executadas principalmente pelos notebooks NB01 e NB02, antes das visualizações e métricas posteriores.
+No pipeline atual, essas operações são executadas pelos notebooks `00`, `04` e `02`, nessa ordem, antes das visualizações e métricas posteriores.
 
-![Transformação das tabelas do CellProfiler em perfis de célula única e perfis por poço nos notebooks NB01 e NB02](../../../assets/img/lcp-pipeline/07_preprocessamento_nb01_nb02.webp)
+![Transformação das tabelas do CellProfiler em perfis de célula única e perfis por poço](../../../assets/img/lcp-pipeline/07_preprocessamento_nb01_nb02.webp)
 
-*O pré-processamento combina compartimentos, preserva metadados, altera a unidade de observação por agregação e produz perfis por poço comparáveis.*
+*O pré-processamento combina compartimentos, preserva metadados, altera a unidade de observação por agregação e produz perfis por poço comparáveis. Na figura, “NB01” corresponde hoje aos notebooks `00` (junção) e `04` (reunião das placas).*
 
 ## 2. Junção dos compartimentos
 
@@ -131,7 +131,7 @@ Essas verificações devem gerar registros, não apenas inspeção momentânea. 
 
 ## 9. Arquivos intermediários e contratos entre etapas
 
-O NB01 consolida as tabelas do CellProfiler em `single_cell_profiles.parquet`. O NB02 anota, agrega, normaliza e seleciona features, produzindo `per_well_features_selected.parquet` e dados preparados para análises de célula única.
+O notebook `00` une as tabelas do CellProfiler em um arquivo Parquet por placa. O `04` reúne as placas, aplica os rótulos de qualidade e grava `single_cell_profiles_qc.parquet`. O `02` anota, agrega, normaliza e seleciona features, produzindo `per_well_features_selected.parquet` e `single_cell_ready.parquet`, usado na análise de célula única.
 
 Cada arquivo funciona como um **contrato**: possui uma unidade de observação, um conjunto de chaves e uma expectativa sobre as colunas. Saber apenas o nome do arquivo não é suficiente; é preciso conhecer:
 
@@ -171,5 +171,5 @@ Pré-processar é definir como medidas celulares serão transformadas em perfis 
 
 ### Para aprofundar
 
-- No tutorial prático, acompanhe [Do CellProfiler ao pipeline de análise](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#do-cellprofiler-ao-pipeline-de-análise), o [ambiente Pixi e os notebooks marimo](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#ambiente-pixi-e-notebooks-marimo) e o percurso [NB01 → NB07](../../40-tutoriais/lcp_pipeline/lcp_pipeline.html#percorrendo-o-pipeline-nb01-nb07).
-- Antes de executar NB03–NB07, descreva por escrito a unidade de observação e as transformações presentes em cada arquivo de entrada.
+- No tutorial prático, acompanhe [Do CellProfiler ao pipeline de análise](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#do-cellprofiler-ao-pipeline-de-análise), o [ambiente Pixi e os notebooks marimo](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#ambiente-pixi-e-notebooks-marimo) e a [ordem de execução dos notebooks](../../40-tutoriais/lcp_pipeline/lcp_tutorial.html#percorrendo-o-pipeline-nb01-nb07).
+- Antes de executar os notebooks `03`, `05`, `06` e `07`, descreva por escrito a unidade de observação e as transformações presentes em cada arquivo de entrada.

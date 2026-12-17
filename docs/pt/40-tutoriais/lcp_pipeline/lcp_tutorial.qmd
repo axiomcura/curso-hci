@@ -170,7 +170,7 @@ Isso cria a estrutura abaixo (ainda sem nenhum experimento dentro):
 │   │       ├── model/                  # modelos de segmentação já treinados
 │   │       └── training/
 │   ├── analysis/
-│   │   └── templates/                  # notebooks marimo 01→07
+│   │   └── templates/                  # notebooks marimo 00→07
 │   ├── profiles/
 │   ├── backend/
 │   └── models/
@@ -207,22 +207,17 @@ Antes de instalar o ambiente, abra o **Visual Studio Installer**, selecione **Mo
 Depois, abra o **Prompt de Comando (`cmd.exe`)**, entre na raiz do projeto criado pelo Cookiecutter e execute:
 
 ```bat
-set CMAKE_GENERATOR=Visual Studio 18 2026
-set CMAKE_GENERATOR_TOOLSET=ClangCL
-pixi install
-pixi run python -c "import harmonypy, inmoose; print('harmonypy', harmonypy.__version__); print('inmoose importado')"
+scripts\install_windows.bat
 ```
 
-As duas variáveis selecionam explicitamente o gerador do Visual Studio e o compilador ClangCL para o build. Elas valem apenas para a janela atual do Prompt de Comando. O último comando valida tanto o Harmony quanto o `inmoose`; a instalação só deve ser considerada concluída se os dois imports funcionarem.
+O script localiza o Visual Studio 2022 ou 2026, seleciona o compilador ClangCL, instala o ambiente e importa o Harmony e o `inmoose`. A instalação só deve ser considerada concluída quando ele mostrar a versão do `harmonypy` e `inmoose imported`.
 
 ::: {.callout-warning}
 ## Diagnóstico de erros comuns no Windows
 
-- **`No CMAKE_CXX_COMPILER could be found`** ou mensagem indicando que o compilador não foi encontrado: confirme que o workload **Desktop development with C++** está instalado. Feche e abra novamente o Prompt de Comando após modificar o Visual Studio.
-- **`Generator toolset: ClangCL ... not found`** ou erro envolvendo `clang-cl`: volte ao Visual Studio Installer e adicione o componente Clang/LLVM para C++ no Windows. O workload sozinho pode não incluir esse componente em todas as instalações.
-- **`Could not create named generator Visual Studio 18 2026`**: o CMake não encontrou essa versão do Visual Studio. Confirme que o Visual Studio Build Tools 2026 está instalado e execute novamente em uma nova janela do Prompt de Comando.
-- **Os comandos `set` não surtiram efeito**: o bloco acima usa a sintaxe do `cmd.exe`, não a do PowerShell nem a do Git Bash. Execute-o no Prompt de Comando.
-- **`ModuleNotFoundError: harmonypy` ou `ModuleNotFoundError: inmoose`**: a instalação não terminou corretamente. Na raiz do projeto, configure novamente as duas variáveis e rode `pixi install -v` para ver a etapa exata que falhou; depois repita o comando de validação.
+- **`vswhere.exe was not found`** ou **`no supported Visual Studio C++ Build Tools installation was found`**: instale o Visual Studio Build Tools 2022 ou 2026 com o workload **Desktop development with C++**. Depois, abra uma nova janela do Prompt de Comando.
+- **`ClangCL is not installed in them`**: no Visual Studio Installer, adicione **C++ Clang Compiler for Windows** e **MSBuild support for LLVM (clang-cl) toolset** à mesma instalação. O workload sozinho pode não incluir esses componentes.
+- **`ModuleNotFoundError: harmonypy` ou `ModuleNotFoundError: inmoose`**: a instalação não terminou corretamente. Rode `scripts\pixi_windows.bat install -v` para ver a etapa que falhou e depois execute `scripts\install_windows.bat` novamente.
 :::
 
 Nos demais sistemas, instale normalmente:
@@ -232,7 +227,7 @@ pixi install
 pixi run check
 ```
 
-No Windows, depois que o comando específico acima terminar sem erros, rode também `pixi run check`. Esse comando executa `scripts/check_environment.py`, que tenta importar cada pacote necessário. Se ele imprimir `Environment check passed.`, está tudo certo.
+No Windows, depois que o script acima terminar sem erros, rode também `scripts\pixi_windows.bat run check`. Esse comando executa `scripts/check_environment.py`, que tenta importar cada pacote necessário. Se ele imprimir `Environment check passed.`, está tudo certo.
 
 ## Criando um novo experimento
 
@@ -263,9 +258,8 @@ cp workspace/pipelines/templates/* workspace/pipelines/$EXP/
 mkdir -p workspace/assaydev/$EXP/outlines_qc
 mkdir -p workspace/segmentation/cellpose/objects/$EXP
 
-# notebooks de análise — copiado de templates/
-mkdir -p workspace/analysis/$EXP/analysis
-cp workspace/analysis/templates/* workspace/analysis/$EXP/analysis/
+# notebooks de análise e suas pastas de resultados
+pixi run new-experiment $EXP
 
 # saídas pesadas (não sobem para o GitHub) e perfis
 mkdir -p workspace/backend/$EXP
@@ -575,30 +569,29 @@ Todos os notebooks importam de um único pacote Python compartilhado, `hca_pipel
 
 ## Métricas de qualidade e a decisão Go/No-Go
 
-O **NB03 é o portão de qualidade** do pipeline. Ele resume três métricas clássicas de *image-based profiling*:
+O **NB03 é a avaliação de qualidade** do pipeline. A decisão se apoia na precisão média (**mAP**, *mean average precision*): um poço encontra suas próprias réplicas antes de encontrar controles negativos? Uma **condição** (um tratamento em uma dose) é **ativa** quando o valor q, o valor p corrigido para o teste de muitas condições, fica abaixo de 0.05.
 
-| Métrica | Pergunta que responde | Faixa | Bom sinal | Referência |
-|---|---|---|---|---|
-| PR (*Percent Replicating*) | Que fração dos tratamentos replica acima do nulo? | 0–1 | > 0.25 | Caicedo et al. 2020 |
-| PM (*Percent Matching*) | Que fração dos perfis casa com o mesmo tratamento? | 0–1 | > 0.50 | Caicedo et al. 2020 |
-| mAP (*Mean Average Precision*) | Quão bem conseguimos recuperar réplicas a partir do *ranking*? | 0–1 | > 0.50, significativo (FDR) | Kalinin et al. 2025 |
-
-E aplica os critérios de decisão:
-
-| Checagem | ID | Crítica? | Condição de aprovação |
+| Verificação | ID | Crítica? | Condição para passar |
 |---|---|---|---|
-| Validação de controles | SC-19 | Sim | PR do negcon ≤ 0.10 **e** PR do poscon > 0.50 |
-| Fração de PR | PR-25% | Sim | ≥ 25% dos tratamentos passam PR por placa |
-| Efeito de *batch* | SC-20 | Não | queda de PR entre placas < 30% (só quando relevante) |
-| Dose-resposta | SC-21 | Não | dose-resposta monotônica para tratamentos multi-dose (pulado se não houver eixo de dose) |
-| Detectabilidade do fenótipo | SC-22 | Sim | mAP do poscon > 0.5, todos os tratamentos mostram fenótipo |
+| Os perfis estão prontos | SC-18 | Sim | um perfil com valores finitos por poço e rótulos completos de tratamento e controle |
+| É possível detectar um fenótipo | SC-22 | Sim | todo controle positivo é ativo em pelo menos uma dose **e** um pseudotratamento, feito de poços de controle negativo, não é ativo |
+| Condições ativas se reproduzem entre placas | SC-20 | Não | réplicas em **outras** placas ficam à frente dos controles negativos (q abaixo de 0.05) |
+| O efeito aumenta com a dose | SC-21 | Não | a maior dose é ativa e o ρ de Spearman é de 0.5 ou mais (exige 3 doses ou mais) |
+| Controles se comportam bem em cada placa | SC-19 | Não | correlação mediana entre réplicas: negcon ≤ 0.10 **e** poscon > 0.50 |
+| Tratamentos suficientes se replicam | PR-25% | Não | ≥ 25% dos tratamentos passam no Percent Replicating (PR) em todas as placas |
 
-`NB07` lê o relatório de Go/No-Go do NB03 e avisa se o experimento recebeu **No-Go** — vale revisar esse aviso antes de interpretar qualquer resultado de célula única.
+| Decisão | Quando |
+|---|---|
+| **NO-GO** | uma verificação crítica falha **ou não pode ser testada** |
+| **GO WITH CAUTION** | todas as verificações críticas passam e pelo menos uma das demais gera aviso |
+| **GO** | todas as verificações críticas passam e nenhuma gera aviso |
+
+O Percent Matching (PM) é informado, mas não entra na decisão. Os notebooks NB05, NB06 e NB07 leem os resultados do NB03 e, por padrão, interpretam apenas as condições ativas. Execute o NB03 novamente depois de cada execução do NB02. Todas as métricas são explicadas na [documentação do pipeline](https://labnanocell.github.io/curso-hci/40-tutoriais/lcp_pipeline/lcp_pipeline.html?lang=pt-BR#/quality).
 
 ::: {.callout-important}
 ## Se o resultado for No-Go
 
-Um No-Go não significa necessariamente um experimento perdido: normalmente aponta para algo específico — controles mal separados, efeito de placa dominando o sinal, ou concentração/tempo fora da faixa detectável. Volte ao relatório do NB03 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.
+Um No-Go não significa necessariamente um experimento perdido. Ele aponta para algo específico: um controle positivo sem efeito detectável, controles negativos que diferem entre si, rótulos incompletos ou poços de controle insuficientes para o teste. Volte ao relatório do NB03 antes de decidir se é preciso repetir o experimento ou apenas ajustar a análise.
 :::
 
 ## Checklist final

@@ -17,13 +17,23 @@ The tutorial shows how to:
 - install the Pixi environment and run the marimo notebooks (00 → 01 → 04 → 02 → 03 → 05 → 06 → 07);
 - interpret quality metrics (PR, PM, mAP) and the Go/No-Go decision.
 
-## Access the tutorial
+## Pipeline documentation
 
-<a href="lcp_pipeline.html" target="_blank" rel="noopener" class="md-button md-button--primary">
-  Open the online tutorial
+Installation, data preparation, every notebook in run order, and what each metric means.
+
+<a href="lcp_pipeline.html?lang=en-US" target="_blank" rel="noopener" class="md-button md-button--primary">
+  Open the pipeline documentation
 </a>
 
-<a href="lcp_pipeline.pdf" target="_blank" rel="noopener" class="md-button md-button--primary">
+## CellProfiler tutorial
+
+The steps before the notebooks: Load Data Generator, Layout Generator, AssayDev, and Analysis.
+
+<a href="lcp_tutorial.html" target="_blank" rel="noopener" class="md-button md-button--primary">
+  Open the CellProfiler tutorial
+</a>
+
+<a href="lcp_tutorial.pdf" target="_blank" rel="noopener" class="md-button md-button--primary">
   Download the PDF
 </a>
 
@@ -34,4 +44,4 @@ The tutorial shows how to:
 
 ## Source file
 
-- [Markdown/Quarto source file](lcp_pipeline.qmd)
+- [Markdown/Quarto source file](lcp_tutorial.qmd)
